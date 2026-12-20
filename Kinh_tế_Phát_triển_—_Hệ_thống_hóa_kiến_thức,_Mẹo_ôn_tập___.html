@@ -1,0 +1,2880 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Kinh tế Phát triển — Hệ thống hóa kiến thức, Mẹo ôn tập &amp; Mô hình tương tác</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing style) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-muted: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic & subtle tints */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+      --badge-tint: #f5e6c4;
+      --surface-tint-positive: #edf5f1;
+      --surface-tint-error: #fdf2f1;
+      --surface-tint-warning: #fef8e8;
+
+      /* Data series & translucent chart fills */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+      --data-1-fill: rgba(31, 78, 95, 0.14);
+      --data-2-fill: rgba(217, 144, 0, 0.18);
+      --data-3-fill: rgba(43, 110, 82, 0.15);
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape & Briefing treatments */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.5rem + 3vw, 3.65rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Bars & Typography */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-pill--slate {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 72ch;
+    }
+
+    h2.chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .chapter-standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 70ch;
+    }
+    h3.section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.25rem, 1.12rem + 0.45vw, 1.55rem);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin: var(--space-xl) 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    h4.sub-heading {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--secondary);
+      margin: var(--space-md) 0 var(--space-xs);
+      text-transform: none;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 72ch;
+    }
+    ul.clean-list, ol.clean-list {
+      margin: 0 0 var(--space-md);
+      padding-left: var(--space-lg);
+      max-width: 72ch;
+    }
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Dossier Mastery Dashboard & Index */
+    .briefing-overview {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card--compact {
+      padding: var(--space-md) var(--space-lg);
+    }
+    .card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .stat-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.65rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .stat-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      display: block;
+    }
+
+    /* Syllabus Navigation Index */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .toc-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 48px;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .toc-btn.is-done {
+      border-left: 4px solid var(--positive);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .toc-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .toc-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+    }
+    .toc-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-muted);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-done-toggle {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--border-muted);
+      font-size: 0.875rem;
+    }
+    .btn-done-toggle.is-done {
+      background: var(--surface-tint-positive);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .btn-danger-arm {
+      background: var(--surface-tint-error);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Chapter Structure */
+    .chapter-section {
+      padding-top: var(--space-xl);
+      scroll-margin-top: var(--space-lg);
+    }
+    .chapter-section.reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .chapter-section.reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Concept Grids & Tables */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    .concept-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .concept-card-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .concept-card h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    .aside-box--highlight {
+      border-top: 2px solid var(--secondary);
+    }
+
+    .formula-band {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+      overflow-x: auto;
+    }
+    .formula-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.dossier-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: bottom;
+    }
+    table.dossier-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.dossier-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Interactive Simulators */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .control-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .input-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .input-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      height: 360px;
+    }
+    .svg-lab-box {
+      width: 100%;
+      min-height: 320px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .kpi-mini {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .kpi-mini-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+    .kpi-mini-lbl {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Chapter-End Pillars: Tips, Quiz, Critical Thinking */
+    .pillars-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .tips-panel {
+      background: var(--surface-tint-warning);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin-bottom: var(--space-sm);
+    }
+    .panel-kicker--tip { color: var(--tertiary); }
+    .panel-kicker--quiz { color: var(--secondary); }
+    .panel-kicker--think { color: var(--positive); }
+
+    .quiz-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-item {
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .quiz-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .quiz-q-meta {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      background: var(--badge-tint);
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-xs);
+    }
+    .quiz-question {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .quiz-opt.is-correct {
+      background: var(--surface-tint-positive);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--surface-tint-error);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-opt-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback.is-right {
+      background: var(--surface-tint-positive);
+      border-left: 3px solid var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--surface-tint-error);
+      border-left: 3px solid var(--error);
+    }
+
+    /* Critical Thinking / Advanced Prompts */
+    .thinking-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .thinking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .thinking-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .thinking-card h4 {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--on-surface);
+    }
+    .hint-drawer {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px dashed var(--outline-variant);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      display: none;
+    }
+    .hint-drawer.is-open { display: block; }
+
+    /* Footer Sources */
+    .sources-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: var(--section-rule);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      background: var(--badge-tint);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .sr-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Responsive Mobile Rules */
+    @media (max-width: 780px) {
+      .briefing-overview,
+      .lab-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .stat-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .figure-card,
+      .lab-panel,
+      .quiz-panel,
+      .tips-panel,
+      .thinking-panel {
+        padding: var(--space-md);
+      }
+      .chart-box {
+        min-height: 280px;
+        height: 280px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING DOSSIER -->
+    <header id="top-dossier">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Hồ sơ Học thuật</span>
+          <span class="dossier-meta">Kinh tế Phát triển · Hệ thống hóa Phần I &amp; Phần II (K67)</span>
+        </div>
+        <div class="btn-row">
+          <span id="save-status" class="sr-status" aria-live="polite">Trạng thái: Sẵn sàng</span>
+          <button type="button" id="reset-progress-btn" class="btn btn-secondary" onclick="handleResetProgress(this)">Đặt lại tiến độ</button>
+        </div>
+      </div>
+
+      <h1 class="hero-title">Kinh tế Phát triển: Hệ thống Kiến thức &amp; Mô hình Tăng trưởng</h1>
+      <p class="standfirst">Tài liệu tổng hợp chuyên sâu từ giáo trình và đề cương bài giảng Kinh tế Phát triển. Mỗi chương đi kèm sơ đồ lý thuyết, phòng thí nghiệm mô hình tương tác, mẹo tránh bẫy đề thi, bài kiểm tra nhanh Đúng/Sai — trắc nghiệm và câu hỏi tư duy phản biện nâng cao.</p>
+
+      <div class="briefing-overview">
+        <div class="figure-card">
+          <span class="card-label">Mục lục điều hướng 6 chuyên đề trọng tâm</span>
+          <div class="toc-grid" id="toc-grid">
+            <button type="button" class="toc-btn" data-ch="ch0" onclick="scrollToChapter('sec-ch0')">
+              <span class="index-num">00</span>
+              <span class="toc-text">
+                <span class="toc-title">Tổng quan &amp; Chương mở đầu</span>
+                <span class="toc-sub">LDCs &amp; Con đường phát triển</span>
+              </span>
+            </button>
+            <button type="button" class="toc-btn" data-ch="ch1" onclick="scrollToChapter('sec-ch1')">
+              <span class="index-num">01</span>
+              <span class="toc-text">
+                <span class="toc-title">Chương I: Tăng trưởng &amp; Phát triển</span>
+                <span class="toc-sub">GDP, Cơ cấu, Lorenz, Gini, HDI</span>
+              </span>
+            </button>
+            <button type="button" class="toc-btn" data-ch="ch3" onclick="scrollToChapter('sec-ch3')">
+              <span class="index-num">03</span>
+              <span class="toc-text">
+                <span class="toc-title">Chương III: Chuyển dịch cơ cấu ngành</span>
+                <span class="toc-sub">Mô hình 2 khu vực Arthur Lewis</span>
+              </span>
+            </button>
+            <button type="button" class="toc-btn" data-ch="ch5" onclick="scrollToChapter('sec-ch5')">
+              <span class="index-num">05</span>
+              <span class="toc-text">
+                <span class="toc-title">Chương V: Nguồn lực Lao động</span>
+                <span class="toc-sub">Thất nghiệp, Lợi thế &amp; Hạn chế</span>
+              </span>
+            </button>
+            <button type="button" class="toc-btn" data-ch="ch7" onclick="scrollToChapter('sec-ch7')">
+              <span class="index-num">07</span>
+              <span class="toc-text">
+                <span class="toc-title">Chương VII: Nguồn lực Vốn</span>
+                <span class="toc-sub">Tích lũy nội địa, FDI &amp; ODA</span>
+              </span>
+            </button>
+            <button type="button" class="toc-btn" data-ch="ch8" onclick="scrollToChapter('sec-ch8')">
+              <span class="index-num">08</span>
+              <span class="toc-text">
+                <span class="toc-title">Chương VIII: Kết hợp &amp; Mô hình</span>
+                <span class="toc-sub">Ricardo, Harrod-Domar &amp; Solow</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <span class="card-label">Bảng theo dõi mức độ nắm vững (Tự động lưu)</span>
+          <p style="margin-bottom: var(--space-sm); font-size: 0.9375rem; color: var(--on-surface-variant);">Hoàn thành quiz cuối mỗi chương và đánh dấu chương đã ôn để theo dõi tiến độ toàn môn.</p>
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-value" id="stat-chapters">0 / 6</div>
+              <span class="stat-caption">Chương đã ôn</span>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="stat-answered">0 / 20</div>
+              <span class="stat-caption">Câu đã làm</span>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="stat-correct">0%</div>
+              <span class="stat-caption">Tỷ lệ đúng</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CHƯƠNG 0: TỔNG QUAN & CHƯƠNG MỞ ĐẦU                                   -->
+    <!-- ===================================================================== -->
+    <section id="sec-ch0" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Phần I · Chương 00</span>
+          <span class="dossier-meta">Nhập môn &amp; Con đường phát triển</span>
+        </div>
+        <button type="button" class="btn btn-done-toggle" data-done-btn="ch0" onclick="toggleChapterDone('ch0')">Đánh dấu đã ôn xong</button>
+      </div>
+
+      <h2 class="chapter-title">Tổng quan môn học &amp; Sự lựa chọn con đường phát triển</h2>
+      <p class="chapter-standfirst">Vì sao các quốc gia khởi điểm tương đồng lại phân hóa giàu nghèo sâu sắc, và đâu là lựa chọn chiến lược cho các nước đang phát triển?</p>
+
+      <h3 class="section-heading">1. Năm câu hỏi lớn, Đối tượng và Phương pháp nghiên cứu</h3>
+      <div class="card-grid">
+        <div class="concept-card">
+          <div class="concept-card-head">
+            <span class="index-num">01</span>
+            <h4>5 Câu hỏi cốt lõi của Kinh tế phát triển</h4>
+          </div>
+          <ol class="clean-list" style="margin-bottom: 0;">
+            <li>Tại sao một số nước tăng trưởng kinh tế nhanh trong khi nước khác tăng trưởng chậm?</li>
+            <li>Tại sao các nước Đông Á nghèo đói thập niên 1960 lại có giai đoạn phát triển thần kỳ và bắt kịp các nước phát triển?</li>
+            <li>Tại sao sự giàu có sung túc lại tồn tại song song cùng với đói nghèo?</li>
+            <li>Làm thế nào để cải thiện điều kiện sống và phúc lợi cho con người?</li>
+            <li>Làm thế nào để đạt phát triển bền vững trong một thế giới biến động?</li>
+          </ol>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-head">
+            <span class="index-num">02</span>
+            <h4>Đối tượng &amp; Phương pháp nghiên cứu</h4>
+          </div>
+          <p><strong>Đối tượng:</strong> Nghiên cứu quá trình phát triển của các nước đang phát triển (LDCs), nhằm chuyển biến từ xã hội có trình độ phát triển thấp sang xã hội có các tiêu chí phát triển cao hơn về kinh tế, cơ cấu và đời sống con người.</p>
+          <p style="margin-bottom: 0;"><strong>Phương pháp:</strong> Kết hợp phân tích <em>Thực chứng</em> (mô tả, giải thích thực tế khách quan), <em>Chuẩn tắc</em> (đưa ra khuyến nghị chính sách dựa trên chuẩn mực giá trị), cùng phương pháp <em>Kiểm chứng thực nghiệm</em> và <em>So sánh quốc tế</em>.</p>
+        </div>
+      </div>
+
+      <h3 class="section-heading">2. Phân loại quốc gia: Nước phát triển (DCs) &amp; Nước đang phát triển (LDCs)</h3>
+      <p>Để nhận diện vị thế phát triển của một quốc gia, các tổ chức quốc tế thường dựa vào các tiêu thức: thu nhập bình quân đầu người (GNI/người theo phân loại của Ngân hàng Thế giới), Chỉ số phát triển con người (HDI của UNDP), cơ cấu ngành kinh tế và năng lực công nghệ. Thuật ngữ <strong>Thế giới thứ 3</strong> thường dùng để chỉ nhóm các nước đang phát triển (LDCs).</p>
+
+      <div class="aside-box aside-box--highlight">
+        <strong>Lưu ý quan trọng về tính không đồng nhất của nhóm LDCs:</strong> Các nước đang phát triển có điểm chung là xuất phát điểm thu nhập chưa cao, phụ thuộc nhiều vào nông nghiệp hoặc tài nguyên thô, thiếu vốn và công nghệ. Tuy nhiên, họ <strong>không có các đặc trưng giống nhau hoàn toàn</strong> về quy mô nguồn lực, cơ cấu kinh tế, thể chế chính trị và lịch sử phát triển (ví dụ sự khác biệt lớn giữa nhóm nước công nghiệp mới NICs, nước xuất khẩu dầu mỏ và nhóm nước kém phát triển nhất).
+      </div>
+
+      <h3 class="section-heading">3. Ba con đường phát triển kinh tế của các quốc gia đang phát triển</h3>
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;">Con đường / Mô hình</th>
+              <th style="width: 28%;">Trọng tâm ưu tiên</th>
+              <th style="width: 24%;">Ưu điểm kỳ vọng</th>
+              <th style="width: 24%;">Hệ lụy &amp; Hạn chế</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Nhấn mạnh tăng trưởng nhanh</strong><br><span class="tag-chip">Tăng trưởng trước, công bằng sau</span></td>
+              <td>Tập trung tối đa nguồn lực (vốn, ưu đãi thuế, hạ tầng) vào công nghiệp và đô thị để tối đa hóa tốc độ tăng GDP.</td>
+              <td>Tạo tích lũy vốn nhanh trong giai đoạn đầu; kỳ vọng hiệu ứng lan tỏa sang khu vực yếu thế.</td>
+              <td>Gia tăng bất bình đẳng giàu nghèo, ô nhiễm môi trường, xung đột xã hội; không giải quyết được toàn bộ mục tiêu phát triển ngay từ đầu.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Nhấn mạnh công bằng xã hội trước</strong><br><span class="tag-chip">Phân phối lại trước</span></td>
+              <td>Ưu tiên phúc lợi xã hội, bao cấp và bình đẳng thu nhập khi nền tảng sản xuất còn thấp.</td>
+              <td>Ổn định an sinh cơ bản trong ngắn hạn, giảm phân hóa xã hội bề mặt.</td>
+              <td>Thiếu tích lũy đầu tư, triệt tiêu động lực sản xuất và đổi mới sáng tạo; rơi vào tình trạng trì trệ.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Kết hợp tăng trưởng &amp; công bằng</strong><br><span class="tag-chip">Phát triển bền vững</span></td>
+              <td>Gắn tăng trưởng kinh tế với chuyển dịch cơ cấu, xóa đói giảm nghèo, đầu tư giáo dục–y tế và bảo vệ môi trường ngay trong từng giai đoạn.</td>
+              <td>Hài hòa mục tiêu kinh tế, xã hội và môi trường; tạo động lực tăng trưởng dài hạn vững chắc.</td>
+              <td>Đòi hỏi năng lực quản trị nhà nước cao và sự phối hợp đồng bộ giữa các chính sách vĩ mô.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pillars-stack">
+        <!-- Mẹo ôn tập -->
+        <div class="tips-panel">
+          <span class="panel-kicker panel-kicker--tip"><i data-lucide="lightbulb" aria-hidden="true"></i> Mẹo ôn tập cuối Chương mở đầu</span>
+          <ul class="clean-list" style="margin-bottom: 0;">
+            <li><strong>Bẫy câu Đúng/Sai về Thế giới thứ 3:</strong> Hễ đề bài khẳng định các nước đang phát triển "có các đặc trưng giống nhau" về nguồn lực, cơ cấu và lịch sử là <strong>SAI</strong>. Đúng phải là: có một số đặc điểm chung về trình độ phát triển thấp, nhưng rất đa dạng về quy mô, tài nguyên và lịch sử.</li>
+            <li><strong>Bẫy mô hình "tăng trưởng trước, công bằng sau":</strong> Đây không phải cây đũa thần giải quyết <em>toàn bộ</em> mục tiêu phát triển ngay từ đầu. Đề thi hay đánh tráo khái niệm giữa "tăng trưởng GDP nhanh" và "đạt toàn bộ mục tiêu phát triển".</li>
+            <li><strong>Phân biệt nhanh phương pháp:</strong> Câu hỏi có chữ <em>"tại sao, bao nhiêu, như thế nào"</em> là <strong>Thực chứng</strong>; câu hỏi có chữ <em>"nên, cần phải, tốt hơn"</em> là <strong>Chuẩn tắc</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- Quiz ngắn -->
+        <div class="quiz-panel" id="quiz-ch0">
+          <div class="quiz-header">
+            <span class="panel-kicker panel-kicker--quiz"><i data-lucide="check-square" aria-hidden="true"></i> Quiz ngắn Chương mở đầu (3 câu)</span>
+            <span class="dossier-meta" id="score-ch0">Điểm: 0 / 3</span>
+          </div>
+          <div id="quiz-body-ch0"></div>
+        </div>
+
+        <!-- Tư duy nâng cao -->
+        <div class="thinking-panel">
+          <span class="panel-kicker panel-kicker--think"><i data-lucide="compass" aria-hidden="true"></i> Gợi mở &amp; Tư duy nâng cao</span>
+          <div class="thinking-grid">
+            <div class="thinking-card">
+              <div>
+                <h4>Câu hỏi 1: Bí quyết "Kỳ tích Đông Á" thập niên 1960–1990</h4>
+                <p style="margin-bottom: 0;">Năm 1960, thu nhập bình quân của Hàn Quốc và Đài Loan chỉ tương đương nhiều nước châu Phi và Đông Nam Á. Vì sao nhóm nước Đông Á lại bứt phá và bắt kịp các nước phát triển chỉ trong hơn một thế hệ?</p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-secondary" onclick="toggleHint('hint-ch0-1', this)">Xem gợi ý hướng phân tích</button>
+                <div id="hint-ch0-1" class="hint-drawer">
+                  <strong>Gợi ý:</strong> Kết hợp 4 trụ cột: (1) Cải cách ruộng đất sớm tạo bình đẳng nền tảng; (2) Đầu tư mạnh vào giáo dục phổ thông và kỹ thuật (vốn nhân lực); (3) Tỷ lệ tiết kiệm nội địa cao kỷ lục để tái đầu tư; (4) Chuyển từ chiến lược thay thế nhập khẩu sang công nghiệp hóa hướng về xuất khẩu, buộc doanh nghiệp cạnh tranh trên thị trường toàn cầu.
+                </div>
+              </div>
+            </div>
+            <div class="thinking-card">
+              <div>
+                <h4>Câu hỏi 2: Thách thức của con đường phát triển tại Việt Nam</h4>
+                <p style="margin-bottom: 0;">Việt Nam lựa chọn tăng trưởng kinh tế đi đôi với tiến bộ và công bằng xã hội. Tuy nhiên, khi tiến gần ngưỡng thu nhập trung bình cao, mâu thuẫn nào dễ nảy sinh giữa mục tiêu tăng trưởng nhanh và bảo vệ môi trường / an sinh?</p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-secondary" onclick="toggleHint('hint-ch0-2', this)">Xem gợi ý hướng phân tích</button>
+                <div id="hint-ch0-2" class="hint-drawer">
+                  <strong>Gợi ý:</strong> Nếu tiếp tục dựa vào thâm dụng tài nguyên, năng lượng hóa thạch và nhân công giá rẻ để giữ tốc độ tăng trưởng cao, chi phí suy thoái môi trường và chênh lệch giàu nghèo giữa đô thị – nông thôn sẽ triệt tiêu thành quả phúc lợi. Giải pháp là chuyển sang tăng trưởng xanh và kinh tế số dựa trên năng suất.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHƯƠNG I: TỔNG QUAN VỀ TĂNG TRƯỞNG VÀ PHÁT TRIỂN KINH TẾ               -->
+    <!-- ===================================================================== -->
+    <section id="sec-ch1" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Phần I · Chương I</span>
+          <span class="dossier-meta">Khái niệm, Cơ cấu, Đường cong Lorenz &amp; HDI</span>
+        </div>
+        <button type="button" class="btn btn-done-toggle" data-done-btn="ch1" onclick="toggleChapterDone('ch1')">Đánh dấu đã ôn xong</button>
+      </div>
+
+      <h2 class="chapter-title">Tổng quan về Tăng trưởng và Phát triển kinh tế</h2>
+      <p class="chapter-standfirst">Tăng trưởng kinh tế là sự gia tăng về lượng, nhưng phát triển kinh tế đòi hỏi sự chuyển biến toàn diện về chất của cả cơ cấu kinh tế lẫn đời sống xã hội.</p>
+
+      <h3 class="section-heading">1. Bản chất Tăng trưởng kinh tế và Ba nội dung của Phát triển kinh tế</h3>
+      <div class="card-grid">
+        <div class="concept-card">
+          <div class="concept-card-head">
+            <span class="index-num">01</span>
+            <h4>Tăng trưởng kinh tế (Thay đổi về lượng)</h4>
+          </div>
+          <p>Là sự gia tăng mức sản lượng (tổng sản phẩm/thu nhập) và thu nhập bình quân đầu người của một quốc gia trong một thời kỳ nhất định (thường tính theo năm).</p>
+          <p style="margin-bottom: 0;"><strong>Kết luận cốt lõi:</strong> Tăng trưởng kinh tế là <em>điều kiện cần nhưng chưa đủ</em> của sự phát triển kinh tế và cải thiện đời sống vật chất, tinh thần cho nhân dân.</p>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-head">
+            <span class="index-num">02</span>
+            <h4>Phát triển kinh tế (Thay đổi về chất)</h4>
+          </div>
+          <p>Gồm <strong>3 nội dung</strong> gắn bó chặt chẽ:</p>
+          <ol class="clean-list" style="margin-bottom: 0;">
+            <li><strong>Gia tăng thu nhập:</strong> Tăng tổng mức thu nhập và thu nhập bình quân đầu người.</li>
+            <li><strong>Chuyển dịch cơ cấu kinh tế:</strong> Biến đổi theo đúng xu thế tiến bộ (tăng tỷ trọng công nghiệp, dịch vụ; giảm tỷ trọng nông nghiệp).</li>
+            <li><strong>Tiến bộ xã hội:</strong> Biến đổi ngày càng tốt hơn các vấn đề xã hội (giảm nghèo, giảm bất bình đẳng, nâng cao y tế, giáo dục, môi trường).</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3 class="section-heading">2. Hệ thống các chỉ tiêu đo lường phát triển kinh tế</h3>
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;">Nhóm chỉ tiêu</th>
+              <th style="width: 36%;">Chỉ tiêu cụ thể &amp; Công thức</th>
+              <th style="width: 40%;">Ý nghĩa &amp; Điểm cần lưu ý</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>a. Đo lường tăng trưởng kinh tế</strong></td>
+              <td>
+                <strong>GDP</strong> (Tổng sản phẩm quốc nội)<br>
+                <strong>GNI / GNP</strong> (Tổng thu nhập quốc gia)<br>
+                <strong>GDP/người</strong>, <strong>GNI/người</strong><br>
+                \( g = \frac{Y_t - Y_{t-1}}{Y_{t-1}} \times 100\% \)
+              </td>
+              <td>GDP tính theo phạm vi <em>lãnh thổ</em>; GNI tính theo quyền <em>sở hữu công dân</em> (\(\text{GNI} = \text{GDP} + \text{NIA}\)). Phải dùng <strong>giá so sánh (GDP thực tế)</strong> để loại bỏ lạm phát khi tính tốc độ tăng trưởng \(g\).</td>
+            </tr>
+            <tr>
+              <td><strong>b. Đo lường thay đổi cơ cấu kinh tế</strong></td>
+              <td>
+                Tỷ trọng đóng góp trong GDP (%)<br>
+                Tỷ trọng phân bổ lao động (%)<br>
+                <em>Phân biệt:</em> Cơ cấu kinh tế vs Cơ cấu ngành kinh tế
+              </td>
+              <td><strong>Cơ cấu kinh tế</strong> gồm cơ cấu ngành, cơ cấu thành phần kinh tế và cơ cấu vùng lãnh thổ. <strong>Cơ cấu ngành kinh tế</strong> chỉ là một bộ phận (Nông–Lâm–Ngư nghiệp; Công nghiệp–Xây dựng; Dịch vụ).</td>
+            </tr>
+            <tr>
+              <td><strong>c. Đo lường cơ cấu xã hội &amp; Bất bình đẳng</strong></td>
+              <td>
+                <strong>Đường cong Lorenz</strong> &amp; <strong>Hệ số Gini</strong><br>
+                \( \text{Gini} = \frac{A}{A + B} \in [0, 1] \)<br>
+                <strong>Chỉ số HDI</strong> (UNDP)
+              </td>
+              <td>Gini càng gần 0 càng bình đẳng, gần 1 càng bất bình đẳng (ngưỡng cảnh báo thường \(> 0.4\)). <strong>HDI</strong> tổng hợp 3 chiều: Sức khỏe (tuổi thọ), Tri thức (năm đi học), Mức sống (GNI/người theo PPP).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE LAB 1: LORENZ CURVE & GINI -->
+      <div class="lab-panel" id="lorenz-lab">
+        <div class="lab-header">
+          <div>
+            <span class="dossier-pill dossier-pill--slate">Mô hình tương tác 01</span>
+            <h3 style="margin: var(--space-xs) 0 0; font-family: var(--font-headline); font-size: 1.35rem;">Khám phá Đường cong Lorenz &amp; Hệ số Gini</h3>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem; color: var(--on-surface-variant);">Điều chỉnh tỷ lệ thu nhập của 5 nhóm dân số (mỗi nhóm 20% dân số từ nghèo nhất Q1 đến giàu nhất Q5) hoặc chọn kịch bản mẫu để quan sát độ võng đường cong Lorenz và biến động hệ số Gini.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" data-gini-preset="equal" onclick="applyGiniPreset('equal')">Bình đẳng cao</button>
+            <button type="button" class="btn btn-secondary is-active" data-gini-preset="dev" onclick="applyGiniPreset('dev')">Đang phát triển</button>
+            <button type="button" class="btn btn-secondary" data-gini-preset="unequal" onclick="applyGiniPreset('unequal')">Phân hóa lớn</button>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="control-stack">
+            <div class="input-group">
+              <div class="input-label-row">
+                <label class="input-label" for="slider-q1">Nhóm 20% nghèo nhất (Q1)</label>
+                <span class="input-readout" id="val-q1">6%</span>
+              </div>
+              <input type="range" id="slider-q1" min="1" max="20" step="1" value="6" oninput="updateLorenzFromSliders()">
+            </div>
+            <div class="input-group">
+              <div class="input-label-row">
+                <label class="input-label" for="slider-q2">Nhóm 20% thu nhập thấp (Q2)</label>
+                <span class="input-readout" id="val-q2">11%</span>
+              </div>
+              <input type="range" id="slider-q2" min="2" max="22" step="1" value="11" oninput="updateLorenzFromSliders()">
+            </div>
+            <div class="input-group">
+              <div class="input-label-row">
+                <label class="input-label" for="slider-q3">Nhóm 20% trung bình (Q3)</label>
+                <span class="input-readout" id="val-q3">16%</span>
+              </div>
+              <input type="range" id="slider-q3" min="5" max="25" step="1" value="16" oninput="updateLorenzFromSliders()">
+            </div>
+            <div class="input-group">
+              <div class="input-label-row">
+                <label class="input-label" for="slider-q4">Nhóm 20% khá giả (Q4)</label>
+                <span class="input-readout" id="val-q4">23%</span>
+              </div>
+              <input type="range" id="slider-q4" min="10" max="30" step="1" value="23" oninput="updateLorenzFromSliders()">
+            </div>
+            <div class="aside-box" style="margin: 0;">
+              <div class="input-label-row">
+                <span class="input-label">Nhóm 20% giàu nhất (Q5 tự cân bằng)</span>
+                <span class="input-readout" id="val-q5">44%</span>
+              </div>
+              <p id="lorenz-note" style="margin: var(--space-xs) 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">Tổng thu nhập 5 nhóm tự chuẩn hóa về 100% để đảm bảo phân phối hợp lệ.</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="chart-box">
+              <canvas id="lorenz-chart" aria-label="Biểu đồ Đường cong Lorenz"></canvas>
+            </div>
+            <div class="kpi-strip">
+              <div class="kpi-mini">
+                <div class="kpi-mini-val" id="gini-readout">0.352</div>
+                <span class="kpi-mini-lbl">Hệ số Gini ước tính</span>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-val" id="ratio-q5-q1">7.3x</div>
+                <span class="kpi-mini-lbl">Chênh lệch Q5 / Q1</span>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-val" id="gini-status">Trung bình</div>
+                <span class="kpi-mini-lbl">Mức độ bất bình đẳng</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillars-stack">
+        <div class="tips-panel">
+          <span class="panel-kicker panel-kicker--tip"><i data-lucide="lightbulb" aria-hidden="true"></i> Mẹo ôn tập cuối Chương I</span>
+          <ul class="clean-list" style="margin-bottom: 0;">
+            <li><strong>Cặp “Điều kiện cần và đủ”:</strong> Tăng trưởng là điều kiện <em>cần</em> nhưng <em>chưa đủ</em> của phát triển và cải thiện đời sống nhân dân. Gặp câu nói “chỉ cần tăng trưởng cao là đủ” → <strong>SAI</strong>.</li>
+            <li><strong>Bẫy Cơ cấu kinh tế vs Cơ cấu ngành:</strong> Cơ cấu kinh tế bao gồm cơ cấu ngành, cơ cấu thành phần kinh tế và cơ cấu vùng lãnh thổ. Không được đồng nhất hai khái niệm này.</li>
+            <li><strong>Bẫy Kinh tế vĩ mô (Câu hỏi Đ/S hay gặp):</strong> Khi tăng chi tiêu chính phủ (\(G\)), tổng cầu (\(AD\)) dịch phải làm GDP tăng lên, nhưng mức giá cả chung (\(P\)) <strong>tăng lên</strong> chứ không giảm xuống!</li>
+            <li><strong>Mẹo nhớ Gini:</strong> Nhớ công thức \(\text{Gini} = A / (A + B)\). Đường Lorenz càng xa đường \(45^\circ\), vùng \(A\) càng to, bất bình đẳng càng lớn.</li>
+          </ul>
+        </div>
+
+        <div class="quiz-panel" id="quiz-ch1">
+          <div class="quiz-header">
+            <span class="panel-kicker panel-kicker--quiz"><i data-lucide="check-square" aria-hidden="true"></i> Quiz ngắn Chương I (4 câu)</span>
+            <span class="dossier-meta" id="score-ch1">Điểm: 0 / 4</span>
+          </div>
+          <div id="quiz-body-ch1"></div>
+        </div>
+
+        <div class="thinking-panel">
+          <span class="panel-kicker panel-kicker--think"><i data-lucide="compass" aria-hidden="true"></i> Gợi mở &amp; Tư duy nâng cao</span>
+          <div class="thinking-grid">
+            <div class="thinking-card">
+              <div>
+                <h4>Câu hỏi 1: Hiện tượng "Tăng trưởng không đi kèm phát triển"</h4>
+                <p style="margin-bottom: 0;">Một quốc gia xuất khẩu dầu mỏ đạt mức tăng trưởng GDP 9%/năm và GDP/người rất cao, nhưng tỷ lệ mù chữ ở nông thôn vẫn lớn và hệ số Gini vượt 0.55. Theo khung 3 nội dung phát triển, quốc gia này đang thiếu hụt mắt xích nào?</p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-secondary" onclick="toggleHint('hint-ch1-1', this)">Xem gợi ý hướng phân tích</button>
+                <div id="hint-ch1-1" class="hint-drawer">
+                  <strong>Gợi ý:</strong> Quốc gia này chỉ đạt nội dung thứ nhất (tăng tổng thu nhập), nhưng thất bại ở nội dung thứ hai (cơ cấu kinh tế không chuyển dịch theo hướng công nghiệp chế biến/dịch vụ hiện đại mà phụ thuộc tài nguyên) và nội dung thứ ba (tiến bộ xã hội và phân phối công bằng bị bỏ quên).
+                </div>
+              </div>
+            </div>
+            <div class="thinking-card">
+              <div>
+                <h4>Câu hỏi 2: Giới hạn của GDP và vai trò của Chỉ số Xanh</h4>
+                <p style="margin-bottom: 0;">GDP không trừ đi chi phí suy thoái tài nguyên hay ô nhiễm môi trường, thậm chí chi phí khắc phục sự cố môi trường còn làm GDP tăng lên. Điều này gợi ý gì cho cách đánh giá chất lượng tăng trưởng ở Việt Nam?</p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-secondary" onclick="toggleHint('hint-ch1-2', this)">Xem gợi ý hướng phân tích</button>
+                <div id="hint-ch1-2" class="hint-drawer">
+                  <strong>Gợi ý:</strong> Cần kết hợp GDP với các chỉ tiêu bổ sung như HDI, hệ số Gini, tỷ lệ nghèo đa chiều và "GDP xanh" (Green GDP) để phản ánh đúng phúc lợi ròng và tính bền vững qua nhiều thế hệ.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHƯƠNG III: CÁC MÔ HÌNH CHUYỂN DỊCH CƠ CẤU NGÀNH KINH TẾ              -->
+    <!-- ===================================================================== -->
+    <section id="sec-ch3" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Phần I · Chương III</span>
+          <span class="dossier-meta">Chuyển dịch cơ cấu &amp; Mô hình Arthur Lewis</span>
+        </div>
+        <button type="button" class="btn btn-done-toggle" data-done-btn="ch3" onclick="toggleChapterDone('ch3')">Đánh dấu đã ôn xong</button>
+      </div>
+
+      <h2 class="chapter-title">Các mô hình chuyển dịch cơ cấu ngành kinh tế</h2>
+      <p class="chapter-standfirst">Quá trình công nghiệp hóa thực chất là cuộc dịch chuyển lao động và nguồn lực từ khu vực truyền thống có năng suất cận biên bằng 0 sang khu vực hiện đại tích lũy vốn cao.</p>
+
+      <h3 class="section-heading">1. Xu thế chuyển dịch cơ cấu ngành kinh tế</h3>
+      <p>Theo quy luật chung của quá trình phát triển kinh tế (Fisher – Clark – Kuznets), cơ cấu đóng góp vào GDP và cơ cấu lao động dịch chuyển theo 3 giai đoạn: từ <strong>Nông nghiệp</strong> chiếm ưu thế sang <strong>Công nghiệp – Xây dựng</strong> giữ vai trò chủ đạo trong giai đoạn công nghiệp hóa, và cuối cùng <strong>Dịch vụ</strong> vươn lên chiếm tỷ trọng lớn nhất ở giai đoạn hậu công nghiệp. Thông thường, tỷ trọng nông nghiệp trong GDP giảm nhanh hơn tỷ trọng lao động trong nông nghiệp.</p>
+
+      <h3 class="section-heading">2. Mô hình Hai khu vực của Arthur Lewis (Lý thuyết nhị nguyên)</h3>
+      <div class="card-grid">
+        <div class="concept-card">
+          <div class="concept-card-head">
+            <span class="index-num">01</span>
+            <h4>5 Giả thiết nền tảng của mô hình</h4>
+          </div>
+          <ol class="clean-list" style="margin-bottom: 0;">
+            <li>Nền kinh tế chỉ tồn tại <strong>2 khu vực</strong>: Truyền thống (Nông nghiệp) và Hiện đại (Công nghiệp).</li>
+            <li>Khu vực nông nghiệp có hiện tượng <strong>dư thừa lao động</strong> (thất nghiệp trá hình).</li>
+            <li>Hàm sản xuất nông nghiệp \(Y_A = f(L_A)\): Sản phẩm lao động cận biên giảm dần và cuối cùng bằng 0 (\(MP_{LA} = 0\)).</li>
+            <li>Hàm sản xuất công nghiệp \(Y_M = f(K_M, L_M)\): Sản phẩm cận biên giảm dần nhưng <strong>không bằng 0</strong> (\(MP_{LM} > 0\)).</li>
+            <li><strong>Tiền công khu vực công nghiệp (\(W_M\)) không đổi</strong> (thấp và nằm ngang) khi trong khu vực nông nghiệp vẫn còn dư thừa lao động.</li>
+          </ol>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-head">
+            <span class="index-num">02</span>
+            <h4>Nội dung lý thuyết &amp; Cơ chế tích lũy</h4>
+          </div>
+          <p>Trong nông nghiệp với \(TP_A = f(L_A, K, T)\), khi lao động tăng vượt ngưỡng tối ưu, tổng sản phẩm không tăng thêm (\(MP_{LA} = 0\)). Khi rút số lao động dư thừa này sang công nghiệp, <strong>tổng sản lượng nông nghiệp không giảm</strong>.</p>
+          <p style="margin-bottom: 0;">Nhà tư bản công nghiệp trả lương cố định \(W_M\), thu về phần thặng dư lợi nhuận và <strong>tái đầu tư toàn bộ vào \(K_M\)</strong>. Đường năng suất biên lao động công nghiệp \(MP_{LM}\) dịch chuyển liên tục sang phải, mở rộng việc làm cho tới khi hút cạn lao động dư thừa nông nghiệp (<strong>Điểm ngoặt Lewis</strong>).</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 2: ARTHUR LEWIS SVG SIMULATOR -->
+      <div class="lab-panel" id="lewis-lab">
+        <div class="lab-header">
+          <div>
+            <span class="dossier-pill dossier-pill--slate">Mô hình tương tác 02</span>
+            <h3 style="margin: var(--space-xs) 0 0; font-family: var(--font-headline); font-size: 1.35rem;">Mô phỏng cơ chế chuyển dịch lao động Arthur Lewis</h3>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem; color: var(--on-surface-variant);">Kéo thanh trượt tích lũy vốn công nghiệp để quan sát quá trình rút lao động dư thừa từ Nông nghiệp sang Công nghiệp, lợi nhuận tái đầu tư và thời điểm chạm Điểm ngoặt Lewis.</p>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="control-stack">
+            <div class="input-group">
+              <div class="input-label-row">
+                <label class="input-label" for="slider-lewis">Số vòng tái đầu tư vốn công nghiệp (\(K_M\))</label>
+                <span class="input-readout" id="val-lewis">45% lao động đã chuyển</span>
+              </div>
+              <input type="range" id="slider-lewis" min="10" max="100" step="5" value="45" oninput="updateLewisLab(this.value)">
+            </div>
+            <div class="aside-box" style="margin: 0;">
+              <span class="card-label">Diễn giải trạng thái hiện tại</span>
+              <p id="lewis-status-text" style="margin: 0; font-size: 0.9375rem;">Đang ở giai đoạn dư thừa lao động: tiền công công nghiệp giữ nguyên ở mức \(W_M\), tổng sản lượng nông nghiệp không bị suy giảm.</p>
+            </div>
+            <div class="kpi-strip" style="margin-top: 0;">
+              <div class="kpi-mini">
+                <div class="kpi-mini-val" id="lewis-mpla">0.0</div>
+                <span class="kpi-mini-lbl">Năng suất biên \(MP_{LA}\)</span>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-val" id="lewis-wage">1.30x</div>
+                <span class="kpi-mini-lbl">Tiền công \(W_M / W_A\)</span>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-val" id="lewis-phase">Trước điểm ngoặt</div>
+                <span class="kpi-mini-lbl">Giai đoạn phát triển</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-lab-box">
+            <svg id="lewis-svg" viewBox="0 0 640 310" width="100%" height="100%" role="img" aria-label="Sơ đồ hai khu vực của mô hình Arthur Lewis">
+              <defs>
+                <marker id="arrow-lewis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)"/>
+                </marker>
+              </defs>
+              <!-- Left Panel: Agriculture -->
+              <text x="150" y="22" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">KHU VỰC TRUYỀN THỐNG (NÔNG NGHIỆP)</text>
+              <line x1="35" y1="255" x2="275" y2="255" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="35" y1="45" x2="35" y2="255" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="20" y="55" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">TPa</text>
+              <text x="268" y="272" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">La</text>
+              <!-- TP_A curve: rises then flat from x=165 to 265 -->
+              <path d="M 35 255 Q 95 95 165 88 L 265 88" fill="none" stroke="var(--data-3)" stroke-width="2.5"/>
+              <line x1="165" y1="88" x2="165" y2="255" stroke="var(--data-context)" stroke-dasharray="4 3" stroke-width="1.2"/>
+              <text x="165" y="272" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--tertiary)">Ngưỡng MP=0</text>
+              <!-- Surplus region highlight -->
+              <rect id="lewis-surplus-rect" x="165" y="92" width="100" height="163" fill="var(--data-2-fill)"/>
+              <circle id="lewis-ag-dot" cx="220" cy="88" r="6" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text id="lewis-ag-label" x="215" y="75" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">Lao động nông nghiệp</text>
+
+              <!-- Divider -->
+              <line x1="312" y1="20" x2="312" y2="290" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+
+              <!-- Right Panel: Industry -->
+              <text x="480" y="22" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">KHU VỰC HIỆN ĐẠI (CÔNG NGHIỆP)</text>
+              <line x1="345" y1="255" x2="610" y2="255" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="345" y1="45" x2="345" y2="255" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="330" y="55" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">W,MP</text>
+              <text x="602" y="272" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Lm</text>
+
+              <!-- Labor supply curve: flat up to turning point x=520, then rises -->
+              <path d="M 345 190 L 520 190 Q 565 182 595 110" fill="none" stroke="var(--data-4)" stroke-width="2.2"/>
+              <text x="352" y="182" font-family="var(--font-label)" font-size="10" fill="var(--data-4)">Cung lao động (Wm)</text>
+              <text x="520" y="272" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--data-4)">Điểm ngoặt</text>
+
+              <!-- Initial MP_LM1 -->
+              <line x1="345" y1="115" x2="455" y2="235" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <!-- Dynamic Profit Triangle & MP_LM curve -->
+              <polygon id="lewis-profit-poly" points="345,190 450,190 345,85" fill="var(--data-1-fill)"/>
+              <line id="lewis-mpl-line" x1="345" y1="85" x2="510" y2="245" stroke="var(--data-1)" stroke-width="2.8"/>
+              <circle id="lewis-ind-dot" cx="450" cy="190" r="6" fill="var(--data-1)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text id="lewis-profit-txt" x="385" y="162" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--data-1)">Lợi nhuận tái đầu tư</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <strong>Những hạn chế của mô hình Lewis trong thực tế các nước đang phát triển:</strong>
+        <ul class="clean-list" style="margin-top: var(--space-xs); margin-bottom: 0;">
+          <li>Không phải toàn bộ lợi nhuận tư bản đều được tái đầu tư mở rộng sản xuất trong nước (có thể tiêu dùng xa xỉ hoặc chuyển vốn ra nước ngoài).</li>
+          <li>Công nghiệp hiện đại thường chọn công nghệ tiết kiệm lao động (thâm dụng vốn), nên tốc độ hấp thụ lao động chậm hơn dự kiến.</li>
+          <li>Di cư ồ ạt ra đô thị vượt khả năng tiếp nhận của khu vực chính thức, làm phình to khu vực phi chính thức và thất nghiệp đô thị (như mô hình Harris – Todaro phân tích).</li>
+        </ul>
+      </div>
+
+      <div class="pillars-stack">
+        <div class="tips-panel">
+          <span class="panel-kicker panel-kicker--tip"><i data-lucide="lightbulb" aria-hidden="true"></i> Mẹo ôn tập cuối Chương III</span>
+          <ul class="clean-list" style="margin-bottom: 0;">
+            <li><strong>Cẩn thận ý nghĩa \(MP_{LA} = 0\):</strong> Điều này có nghĩa là năng suất lao động <em>cận biên</em> bằng 0 (rút 1 lao động dư thừa đi thì tổng sản lượng nông nghiệp \(TP_A\) giữ nguyên không đổi), TUYỆT ĐỐI không hiểu nhầm là tổng sản lượng nông nghiệp bằng 0.</li>
+            <li><strong>Đường cung lao động hình chữ L ngược (nằm ngang rồi dốc lên):</strong> Đoạn nằm ngang ứng với lúc nông nghiệp còn dư thừa lao động (\(W_M\) cố định); đoạn dốc lên bắt đầu từ <em>Điểm ngoặt Lewis</em> khi nông nghiệp hết lao động dư thừa.</li>
+            <li><strong>Bẫy giả định:</strong> Khi phân tích bài thi về Lewis, luôn nhắc 2 khu vực (Truyền thống vs Hiện đại) và giả định tái đầu tư toàn bộ lợi nhuận công nghiệp.</li>
+          </ul>
+        </div>
+
+        <div class="quiz-panel" id="quiz-ch3">
+          <div class="quiz-header">
+            <span class="panel-kicker panel-kicker--quiz"><i data-lucide="check-square" aria-hidden="true"></i> Quiz ngắn Chương III (3 câu)</span>
+            <span class="dossier-meta" id="score-ch3">Điểm: 0 / 3</span>
+          </div>
+          <div id="quiz-body-ch3"></div>
+        </div>
+
+        <div class="thinking-panel">
+          <span class="panel-kicker panel-kicker--think"><i data-lucide="compass" aria-hidden="true"></i> Gợi mở &amp; Tư duy nâng cao</span>
+          <div class="thinking-grid">
+            <div class="thinking-card">
+              <div>
+                <h4>Câu hỏi 1: Dấu hiệu "Điểm ngoặt Lewis" tại Việt Nam</h4>
+                <p style="margin-bottom: 0;">Hiện nay nhiều khu công nghiệp tại Việt Nam gặp khó khăn trong tuyển dụng lao động phổ thông và lương tối thiểu tăng đều qua các năm, nhưng tỷ trọng lao động nông nghiệp vẫn quanh mức gần 30%. Hiện tượng này nói lên điều gì?</p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-secondary" onclick="toggleHint('hint-ch3-1', this)">Xem gợi ý hướng phân tích</button>
+                <div id="hint-ch3-1" class="hint-drawer">
+                  <strong>Gợi ý:</strong> Đây là dấu hiệu tiệm cận Điểm ngoặt Lewis về mặt cơ cấu nhân khẩu học và sự thu hẹp lao động trẻ sẵn sàng di cư, đồng thời phản ánh nút thắt kỹ năng: lao động nông nghiệp lớn tuổi khó đáp ứng yêu cầu công nghiệp hiện đại nếu không được đào tạo lại.
+                </div>
+              </div>
+            </div>
+            <div class="thinking-card">
+              <div>
+                <h4>Câu hỏi 2: Công nghiệp hóa có nên "bỏ quên" Nông nghiệp?</h4>
+                <p style="margin-bottom: 0;">Nếu một quốc gia chỉ dồn vốn vào công nghiệp mà không nâng cao năng suất nông nghiệp, khi lao động chuyển sang thành thị ngày càng đông, điều gì sẽ xảy ra với giá lương thực và chi phí tiền công công nghiệp?</p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-secondary" onclick="toggleHint('hint-ch3-2', this)">Xem gợi ý hướng phân tích</button>
+                <div id="hint-ch3-2" class="hint-drawer">
+                  <strong>Gợi ý:</strong> Cầu lương thực ở đô thị tăng trong khi cung nông nghiệp đình trệ sẽ đẩy giá lương thực tăng cao, buộc doanh nghiệp công nghiệp phải tăng lương danh nghĩa để đảm bảo mức sống tối thiểu cho công nhân — làm giảm lợi nhuận tái đầu tư và chặn đứng quá trình công nghiệp hóa sớm.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHƯƠNG V: LAO ĐỘNG VỚI TĂNG TRƯỞNG KINH TẾ                            -->
+    <!-- ===================================================================== -->
+    <section id="sec-ch5" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Phần II · Chương V</span>
+          <span class="dossier-meta">Nguồn nhân lực, Thị trường lao động &amp; Lợi thế/Hạn chế</span>
+        </div>
+        <button type="button" class="btn btn-done-toggle" data-done-btn="ch5" onclick="toggleChapterDone('ch5')">Đánh dấu đã ôn xong</button>
+      </div>
+
+      <h2 class="chapter-title">Lao động với Tăng trưởng kinh tế</h2>
+      <p class="chapter-standfirst">Lao động là động lực mạnh của tăng trưởng kinh tế và là yếu tố năng động tạo ra các biến đổi kinh tế – xã hội, nhưng giá rẻ không thể thay thế chất lượng vốn nhân lực.</p>
+
+      <h3 class="section-heading">1. Phân biệt Nguồn lao động, Lực lượng lao động &amp; Thất nghiệp</h3>
+      <div class="card-grid">
+        <div class="concept-card">
+          <div class="concept-card-head">
+            <span class="index-num">01</span>
+            <h4>Nguồn lao động vs Lực lượng lao động</h4>
+          </div>
+          <p><strong>Nguồn lao động:</strong> Bao gồm toàn bộ dân số trong độ tuổi lao động có khả năng lao động và những người ngoài độ tuổi lao động nhưng thực tế đang tham gia lao động.</p>
+          <p style="margin-bottom: 0;"><strong>Lực lượng lao động (Dân số hoạt động kinh tế):</strong> Là bộ phận của nguồn lao động gồm những người <em>đang có việc làm</em> và những người <em>thất nghiệp</em> (không có việc nhưng có nhu cầu và tích cực tìm kiếm việc làm). Học sinh, sinh viên toàn thời gian hay người nội trợ không tìm việc không thuộc lực lượng lao động.</p>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-head">
+            <span class="index-num">02</span>
+            <h4>Thất nghiệp &amp; Thị trường lao động ở LDCs</h4>
+          </div>
+          <p>Ngoài thất nghiệp cọ xát, cơ cấu và chu kỳ, các nước đang phát triển đặc trưng bởi tình trạng <strong>thiếu việc làm (bán thất nghiệp)</strong> và <strong>thất nghiệp trá hình</strong> ở nông thôn.</p>
+          <p style="margin-bottom: 0;"><strong>3 phân khúc thị trường lao động:</strong> (1) Khu vực chính thức (đô thị, có hợp đồng, bảo hiểm); (2) Khu vực phi chính thức (thu nhập bấp bênh, thiếu bảo vệ); (3) Khu vực nông thôn (tính mùa vụ cao).</p>
+        </div>
+      </div>
+
+      <h3 class="section-heading">2. Đánh giá vai trò nguồn lao động ở các nước đang phát triển</h3>
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th style="width: 35%;">Lợi thế cạnh tranh ban đầu</th>
+              <th style="width: 65%;">4 Nhóm hạn chế cốt lõi cần khắc phục</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <ul class="clean-list" style="margin-bottom: 0;">
+                  <li><strong>Cung lao động tăng nhanh:</strong> Do quy mô và tốc độ gia tăng dân số, tạo lực lượng bổ sung dồi dào (đặc biệt trong thời kỳ cơ cấu dân số vàng).</li>
+                  <li><strong>Giá cả lao động rẻ:</strong> Chi phí nhân công thấp giúp thu hút các ngành công nghiệp chế biến, gia công, lắp ráp thâm dụng lao động.</li>
+                </ul>
+              </td>
+              <td>
+                <ul class="clean-list" style="margin-bottom: 0;">
+                  <li><strong>Trình độ chuyên môn, kỹ năng thấp:</strong> Tỷ lệ lao động qua đào tạo có bằng cấp thấp; cơ cấu đào tạo bất hợp lý (thiếu công nhân kỹ thuật tay nghề cao).</li>
+                  <li><strong>Thể lực yếu kém:</strong> Tỷ lệ suy dinh dưỡng ở một số vùng còn cao, tầm vóc và sức bền thể lực chậm cải thiện.</li>
+                  <li><strong>Tác phong công nghiệp yếu:</strong> Còn chịu ảnh hưởng của tác phong sản xuất nhỏ, tập quán sản xuất nông nghiệp, kỷ luật thời gian chưa cao.</li>
+                  <li><strong>Cầu lao động chưa được mở rộng:</strong> Quy mô khu vực hiện đại chưa đủ lớn để hấp thụ hết cung lao động đang tăng nhanh.</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="formula-band">
+        <span class="formula-title">Công thức đo lường cơ bản trên thị trường lao động</span>
+        $$ \text{Tỷ lệ tham gia LLLĐ} = \frac{\text{Lực lượng lao động}}{\text{Dân số từ độ tuổi LĐ trở lên}} \times 100\% \qquad\quad \text{Tỷ lệ thất nghiệp } (u) = \frac{\text{Số người thất nghiệp}}{\text{Lực lượng lao động}} \times 100\% $$
+      </div>
+
+      <div class="pillars-stack">
+        <div class="tips-panel">
+          <span class="panel-kicker panel-kicker--tip"><i data-lucide="lightbulb" aria-hidden="true"></i> Mẹo ôn tập cuối Chương V</span>
+          <ul class="clean-list" style="margin-bottom: 0;">
+            <li><strong>Bẫy mẫu số khi tính tỷ lệ thất nghiệp:</strong> Mẫu số luôn là <em>Lực lượng lao động</em> (Người có việc + Người thất nghiệp), KHÔNG chia cho tổng dân số hay nguồn lao động.</li>
+            <li><strong>Cấu trúc trả lời câu hỏi đánh giá LĐ ở LDCs:</strong> Nhớ trọn bộ 2 lợi thế (Cung tăng nhanh, Giá rẻ) và 4 hạn chế (Trình độ/cơ cấu đào tạo, Thể lực, Tác phong công nghiệp, Cầu lao động yếu).</li>
+            <li><strong>Cạm bẫy số liệu ở LDCs:</strong> Tỷ lệ thất nghiệp công khai ở các nước nghèo đôi khi nhìn rất thấp không phải vì thị trường toàn dụng, mà vì người nghèo không có trợ cấp thất nghiệp nên buộc phải làm các công việc thu nhập cực thấp ở khu vực phi chính thức (thiếu việc làm).</li>
+          </ul>
+        </div>
+
+        <div class="quiz-panel" id="quiz-ch5">
+          <div class="quiz-header">
+            <span class="panel-kicker panel-kicker--quiz"><i data-lucide="check-square" aria-hidden="true"></i> Quiz ngắn Chương V (3 câu)</span>
+            <span class="dossier-meta" id="score-ch5">Điểm: 0 / 3</span>
+          </div>
+          <div id="quiz-body-ch5"></div>
+        </div>
+
+        <div class="thinking-panel">
+          <span class="panel-kicker panel-kicker--think"><i data-lucide="compass" aria-hidden="true"></i> Gợi mở &amp; Tư duy nâng cao</span>
+          <div class="thinking-grid">
+            <div class="thinking-card">
+              <div>
+                <h4>Câu hỏi 1: Cửa sổ "Dân số vàng" và nguy cơ "Già trước khi giàu"</h4>
+                <p style="margin-bottom: 0;">Cơ cấu dân số vàng (cứ 2 người trong độ tuổi lao động trở lên mới có 1 người phụ thuộc) chỉ kéo dài khoảng 25–35 năm. Nếu Việt Nam không kịp nâng cao năng suất lao động và tích lũy xã hội trong cửa sổ này, nền kinh tế sẽ đối mặt rủi ro gì?</p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-secondary" onclick="toggleHint('hint-ch5-1', this)">Xem gợi ý hướng phân tích</button>
+                <div id="hint-ch5-1" class="hint-drawer">
+                  <strong>Gợi ý:</strong> Lực lượng lao động thu hẹp nhanh khi tốc độ già hóa tăng, chi phí y tế và lương hưu tăng vọt trong khi mức thu nhập bình quân đầu người vẫn ở mức trung bình — dẫn tới mất lợi thế nhân công rẻ nhưng chưa kịp tạo lợi thế công nghệ và tri thức.
+                </div>
+              </div>
+            </div>
+            <div class="thinking-card">
+              <div>
+                <h4>Câu hỏi 2: Giải bài toán "Cơ cấu đào tạo bất hợp lý"</h4>
+                <p style="margin-bottom: 0;">Vì sao nhiều sinh viên tốt nghiệp đại học khó tìm việc đúng ngành trong khi các doanh nghiệp sản xuất lại thiếu trầm trọng kỹ thuật viên và công nhân lành nghề?</p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-secondary" onclick="toggleHint('hint-ch5-2', this)">Xem gợi ý hướng phân tích</button>
+                <div id="hint-ch5-2" class="hint-drawer">
+                  <strong>Gợi ý:</strong> Xuất phát từ tâm lý chuộng bằng cấp đại học hơn học nghề, thiếu cơ chế dự báo nhu cầu thị trường lao động và sự đứt gãy liên kết giữa cơ sở đào tạo với doanh nghiệp trong thiết kế chương trình thực hành.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHƯƠNG VII: VỐN VỚI TĂNG TRƯỞNG KINH TẾ                               -->
+    <!-- ===================================================================== -->
+    <section id="sec-ch7" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Phần II · Chương VII</span>
+          <span class="dossier-meta">Vốn sản xuất, Vốn đầu tư, FDI &amp; ODA</span>
+        </div>
+        <button type="button" class="btn btn-done-toggle" data-done-btn="ch7" onclick="toggleChapterDone('ch7')">Đánh dấu đã ôn xong</button>
+      </div>
+
+      <h2 class="chapter-title">Vốn với Tăng trưởng kinh tế</h2>
+      <p class="chapter-standfirst">Tích lũy vốn là điều kiện vật chất trực tiếp để mở rộng quy mô sản xuất và đổi mới công nghệ, nhưng nguồn vốn bên ngoài chỉ phát huy hiệu quả khi gắn kết với nội lực trong nước.</p>
+
+      <h3 class="section-heading">1. Vốn sản xuất, Vốn đầu tư &amp; Cơ cấu nguồn hình thành</h3>
+      <div class="card-grid">
+        <div class="concept-card">
+          <div class="concept-card-head">
+            <span class="index-num">01</span>
+            <h4>Vốn sản xuất (\(K\)) vs Vốn đầu tư (\(I\))</h4>
+          </div>
+          <p><strong>Vốn sản xuất (\(K\)):</strong> Là giá trị toàn bộ tài sản vật chất (nhà xưởng, máy móc, thiết bị, kết cấu hạ tầng...) được tích lũy qua nhiều kỳ để phục vụ sản xuất (biến <em>tích lượng — stock</em>).</p>
+          <p style="margin-bottom: 0;"><strong>Vốn đầu tư (\(I\)):</strong> Là phần thu nhập được tiết kiệm để bổ sung mới hoặc bù đắp hao mòn cho vốn sản xuất trong một thời kỳ (biến <em>lưu lượng — flow</em>). Quan hệ: \( \Delta K = I - \delta K \).</p>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-card-head">
+            <span class="index-num">02</span>
+            <h4>Cơ cấu hình thành nguồn vốn đầu tư</h4>
+          </div>
+          <p><strong>Nguồn vốn trong nước (Quyết định, bền vững):</strong> Tiết kiệm của dân cư, lợi nhuận giữ lại/khấu hao của doanh nghiệp, và tiết kiệm ngân sách của Chính phủ.</p>
+          <p style="margin-bottom: 0;"><strong>Nguồn vốn nước ngoài (Bổ sung quan trọng):</strong> FDI, ODA, đầu tư gián tiếp FPI, kiều hối và vay thương mại quốc tế — giúp phá vỡ vòng luẩn quẩn thiếu vốn ban đầu ở các nước đang phát triển.</p>
+        </div>
+      </div>
+
+      <h3 class="section-heading">2. So sánh chuyên sâu hai nguồn vốn quốc tế: FDI và ODA</h3>
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Tiêu chí so sánh</th>
+              <th style="width: 39%;">Đầu tư trực tiếp nước ngoài (FDI)</th>
+              <th style="width: 39%;">Hỗ trợ phát triển chính thức (ODA)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bản chất &amp; Chủ thể</strong></td>
+              <td>Doanh nghiệp/tập đoàn tư nhân nước ngoài bỏ vốn dài hạn và <strong>trực tiếp quản lý, điều hành</strong> cơ sở sản xuất tại nước tiếp nhận.</td>
+              <td>Chính phủ hoặc tổ chức quốc tế cung cấp cho các nước đang phát triển với <strong>mục tiêu phát triển kinh tế – xã hội</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Điều kiện &amp; Nghĩa vụ nợ</strong></td>
+              <td>Hướng tới lợi nhuận kinh doanh; nhà đầu tư tự chịu rủi ro lỗ lãi; <strong>không tính vào nợ công</strong> quốc gia.</td>
+              <td>Mang tính <strong>ưu đãi</strong> (viện trợ không hoàn lại hoặc vay lãi suất thấp, thời gian ân hạn dài); phần vốn vay <strong>tính vào nợ công</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Lĩnh vực &amp; Vai trò tích cực</strong></td>
+              <td>Công nghiệp chế biến, công nghệ, dịch vụ; chuyển giao công nghệ, kỹ năng quản trị, tạo việc làm, thúc đẩy xuất khẩu.</td>
+              <td>Đầu tư kết cấu hạ tầng kinh tế – xã hội (điện, đường, trường, trạm, xóa đói giảm nghèo) nơi tư nhân ít tham gia.</td>
+            </tr>
+            <tr>
+              <td><strong>Rủi ro &amp; Mặt trái</strong></td>
+              <td>Chuyển giá trốn thuế, gây ô nhiễm môi trường, chèn lấn doanh nghiệp nội địa, thiếu liên kết chuỗi giá trị.</td>
+              <td>Ràng buộc điều kiện mua hàng/chuyên gia nước tài trợ, áp lực trả nợ ngoại tệ khi hết ân hạn, nguy cơ thất thoát tham nhũng.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pillars-stack">
+        <div class="tips-panel">
+          <span class="panel-kicker panel-kicker--tip"><i data-lucide="lightbulb" aria-hidden="true"></i> Mẹo ôn tập cuối Chương VII</span>
+          <ul class="clean-list" style="margin-bottom: 0;">
+            <li><strong>Phân biệt FDI vs FPI:</strong> Điểm cốt lõi không phải tỷ lệ lợi nhuận mà là <em>quyền kiểm soát, quản lý trực tiếp doanh nghiệp</em> (FDI có trực tiếp điều hành; FPI chỉ mua cổ phiếu/trái phiếu hưởng cổ tức/lãi suất, dễ rút vốn nóng).</li>
+            <li><strong>Bẫy "ODA là tiền cho không":</strong> SAI! Đa phần ODA là vốn <em>vay ưu đãi</em> (lãi suất thấp, thời gian trả dài), chỉ một tỷ lệ nhỏ là viện trợ không hoàn lại, nên vẫn làm tăng nghĩa vụ nợ công nếu sử dụng kém hiệu quả.</li>
+            <li><strong>Nội lực vs Ngoại lực:</strong> Trong câu hỏi chính sách, vốn trong nước luôn là nguồn quyết định dài hạn; FDI và ODA chỉ là chất xúc tác bổ sung.</li>
+          </ul>
+        </div>
+
+        <div class="quiz-panel" id="quiz-ch7">
+          <div class="quiz-header">
+            <span class="panel-kicker panel-kicker--quiz"><i data-lucide="check-square" aria-hidden="true"></i> Quiz ngắn Chương VII (3 câu)</span>
+            <span class="dossier-meta" id="score-ch7">Điểm: 0 / 3</span>
+          </div>
+          <div id="quiz-body-ch7"></div>
+        </div>
+
+        <div class="thinking-panel">
+          <span class="panel-kicker panel-kicker--think"><i data-lucide="compass" aria-hidden="true"></i> Gợi mở &amp; Tư duy nâng cao</span>
+          <div class="thinking-grid">
+            <div class="thinking-card">
+              <div>
+                <h4>Câu hỏi 1: Nâng cấp chất lượng dòng vốn FDI thế hệ mới</h4>
+                <p style="margin-bottom: 0;">Nhiều quốc gia thu hút FDI rất lớn về kim ngạch xuất khẩu nhưng giá trị gia tăng giữ lại trong nước rất nhỏ vì linh kiện đều nhập khẩu. Làm thế nào để khu vực FDI thực sự lan tỏa công nghệ sang doanh nghiệp nội địa?</p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-secondary" onclick="toggleHint('hint-ch7-1', this)">Xem gợi ý hướng phân tích</button>
+                <div id="hint-ch7-1" class="hint-drawer">
+                  <strong>Gợi ý:</strong> Chuyển từ ưu đãi thuế tràn lan sang thu hút chọn lọc gắn với cam kết chuyển giao R&amp;D và tỷ lệ nội địa hóa; đồng thời hỗ trợ doanh nghiệp tư nhân trong nước nâng chuẩn kỹ thuật để trở thành nhà cung ứng cấp 1, cấp 2 trong chuỗi giá trị của tập đoàn đa quốc gia.
+                </div>
+              </div>
+            </div>
+            <div class="thinking-card">
+              <div>
+                <h4>Câu hỏi 2: Khi quốc gia "tốt nghiệp" khỏi nguồn vốn ODA ưu đãi</h4>
+                <p style="margin-bottom: 0;">Khi thu nhập bình quân vượt ngưỡng thu nhập thấp, các nhà tài trợ quốc tế cắt giảm dần nguồn vốn ODA ưu đãi. Quốc gia cần chuẩn bị cấu trúc tài chính nào để tiếp tục đầu tư hạ tầng quy mô lớn?</p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-secondary" onclick="toggleHint('hint-ch7-2', this)">Xem gợi ý hướng phân tích</button>
+                <div id="hint-ch7-2" class="hint-drawer">
+                  <strong>Gợi ý:</strong> Phát triển sâu thị trường vốn nội địa (trái phiếu chính phủ, trái phiếu doanh nghiệp minh bạch), mở rộng cơ chế hợp tác công – tư (PPP) chia sẻ rủi ro rõ ràng, và cải cách hiệu quả thu – chi ngân sách nhà nước.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHƯƠNG VIII: SỰ KẾT HỢP NGUỒN LỰC & CÁC MÔ HÌNH TĂNG TRƯỞNG            -->
+    <!-- ===================================================================== -->
+    <section id="sec-ch8" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Phần II · Chương VIII</span>
+          <span class="dossier-meta">Ricardo, Harrod-Domar &amp; Solow</span>
+        </div>
+        <button type="button" class="btn btn-done-toggle" data-done-btn="ch8" onclick="toggleChapterDone('ch8')">Đánh dấu đã ôn xong</button>
+      </div>
+
+      <h2 class="chapter-title">Sự kết hợp các yếu tố nguồn lực &amp; Các mô hình Tăng trưởng kinh tế</h2>
+      <p class="chapter-standfirst">Từ giới hạn đất đai của D. Ricardo đến động lực đầu tư của Harrod-Domar và trạng thái dừng của R. Solow: vì sao tiết kiệm chỉ nâng mức thu nhập, còn công nghệ mới quyết định tăng trưởng dài hạn?</p>
+
+      <h3 class="section-heading">1. Hệ thống 3 mô hình tăng trưởng kinh tế kinh điển</h3>
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Mô hình</th>
+              <th style="width: 26%;">Xuất phát điểm &amp; Giả thiết</th>
+              <th style="width: 26%;">Phương trình / Cơ chế cốt lõi</th>
+              <th style="width: 26%;">Kết luận &amp; Hàm ý chính sách</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Mô hình cổ điển D. Ricardo</strong></td>
+              <td>Nông nghiệp bị giới hạn bởi đất đai (\(R_0\)) và quy luật năng suất biên giảm dần. Để tăng trưởng liên tục khi nông nghiệp chạm \(R_0\), cần hình thành <strong>2 khu vực</strong>.</td>
+              <td>
+                <strong>NN truyền thống:</strong> Trì trệ tuyệt đối (\(MP_L=0\)), dư thừa lao động, không đầu tư.<br>
+                <strong>CN hiện đại:</strong> Lợi thế nhờ quy mô, hấp thụ lao động dư thừa từ NN, tăng cường quy mô đầu tư.
+              </td>
+              <td>Chuyển dịch từ nông nghiệp trì trệ sang công nghiệp tích lũy vốn là con đường thoát khỏi trạng thái dừng cổ điển.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Mô hình Harrod-Domar</strong></td>
+              <td>Kế thừa quan điểm của <strong>J. Keynes</strong> về điểm cân bằng dưới mức tiềm năng; đầu tư (\(I\)) vừa tạo tổng cầu vừa mở rộng năng lực cung ứng.</td>
+              <td>
+                \( S = I = s \cdot Y \)<br>
+                \( \text{ICOR} = \frac{\Delta K}{\Delta Y} = \frac{I}{\Delta Y} \)<br>
+                <strong>\( g = \frac{s}{\text{ICOR}} \)</strong>
+              </td>
+              <td>Muốn tăng tốc độ tăng trưởng \(g\), phải <strong>tăng tỷ lệ tiết kiệm/đầu tư (\(s\))</strong> hoặc <strong>giảm hệ số ICOR</strong> (nâng hiệu quả sử dụng vốn).</td>
+            </tr>
+            <tr>
+              <td><strong>3. Mô hình tân cổ điển R. Solow</strong></td>
+              <td>Sử dụng hàm sản xuất Cobb-Douglas giản đơn \( Y = K^\alpha L^{1-\alpha} \); vốn và lao động có thể thay thế linh hoạt; năng suất biên của vốn giảm dần.</td>
+              <td>
+                Chia 2 vế cho \(L\): \( y = k^\alpha \)<br>
+                Với \( i = sy = sk^\alpha \) và \( \Delta k = i - \delta k \):<br>
+                <strong>\( \Delta k = sk^\alpha - \delta k \)</strong>
+              </td>
+              <td>Tăng tỷ lệ tiết kiệm \(s\) chỉ đẩy trạng thái dừng \(k^*\) và sản lượng \(y^*\) lên cao hơn trong giai đoạn chuyển tiếp. Trong dài hạn, chỉ <strong>tiến bộ công nghệ (TFP)</strong> mới duy trì được tăng trưởng thu nhập bình quân.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE LAB 3: SOLOW & HARROD-DOMAR -->
+      <div class="lab-panel" id="solow-lab">
+        <div class="lab-header">
+          <div>
+            <span class="dossier-pill dossier-pill--slate">Mô hình tương tác 03</span>
+            <h3 style="margin: var(--space-xs) 0 0; font-family: var(--font-headline); font-size: 1.35rem;">Trình mô phỏng Trạng thái dừng Solow &amp; Tốc độ Harrod-Domar</h3>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem; color: var(--on-surface-variant);">Thay đổi tỷ lệ tiết kiệm \(s\), tỷ lệ khấu hao \(\delta\), hệ số \(\alpha\) và hệ số ICOR để thấy đường đầu tư \(i = sk^\alpha\) dịch chuyển, trạng thái dừng \(k^*\) thay đổi và sự đánh đổi tiêu dùng \(c^* = y^* - i^*\).</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="setSolowPreset(28, 8, 0.35, 4.5)">Cân bằng chuẩn</button>
+            <button type="button" class="btn btn-secondary" onclick="setSolowPreset(42, 8, 0.35, 4.5)">Tăng tiết kiệm (s cao)</button>
+            <button type="button" class="btn btn-secondary" onclick="setSolowPreset(35, 8, 0.35, 3.0)">Cải thiện ICOR</button>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="control-stack">
+            <div class="input-group">
+              <div class="input-label-row">
+                <label class="input-label" for="slider-s">Tỷ lệ tiết kiệm &amp; đầu tư (\(s\))</label>
+                <span class="input-readout" id="val-s">28%</span>
+              </div>
+              <input type="range" id="slider-s" min="10" max="60" step="1" value="28" oninput="updateSolowChart()">
+            </div>
+
+            <div class="input-group">
+              <div class="input-label-row">
+                <label class="input-label" for="slider-delta">Tỷ lệ khấu hao vốn (\(\delta\))</label>
+                <span class="input-readout" id="val-delta">8%</span>
+              </div>
+              <input type="range" id="slider-delta" min="4" max="16" step="1" value="8" oninput="updateSolowChart()">
+            </div>
+
+            <div class="input-group">
+              <div class="input-label-row">
+                <label class="input-label" for="slider-alpha">Hệ số co giãn của vốn (\(\alpha\))</label>
+                <span class="input-readout" id="val-alpha">0.35</span>
+              </div>
+              <input type="range" id="slider-alpha" min="0.25" max="0.55" step="0.05" value="0.35" oninput="updateSolowChart()">
+            </div>
+
+            <div class="input-group">
+              <div class="input-label-row">
+                <label class="input-label" for="slider-icor">Hệ số ICOR (Harrod-Domar)</label>
+                <span class="input-readout" id="val-icor">4.5</span>
+              </div>
+              <input type="range" id="slider-icor" min="2.5" max="7.5" step="0.5" value="4.5" oninput="updateSolowChart()">
+            </div>
+
+            <div class="aside-box" style="margin: 0;">
+              <span class="card-label">Ghi chú Quy tắc vàng (Golden Rule)</span>
+              <p id="solow-golden-note" style="margin: 0; font-size: 0.9rem;">Mức tiết kiệm tối đa hóa tiêu dùng \(c^*\) xảy ra khi \(s = \alpha\). Hiện tại \(s\) đang thấp hơn \(\alpha\): tăng tiết kiệm giúp nâng cả sản lượng lẫn tiêu dùng dài hạn.</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="chart-box">
+              <canvas id="solow-chart" aria-label="Biểu đồ mô hình tăng trưởng Solow"></canvas>
+            </div>
+            <div class="kpi-strip">
+              <div class="kpi-mini">
+                <div class="kpi-mini-val" id="solow-kstar">6.89</div>
+                <span class="kpi-mini-lbl">Vốn dừng \(k^*\)</span>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-val" id="solow-ystar">1.97</div>
+                <span class="kpi-mini-lbl">Sản lượng \(y^*\)</span>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-val" id="solow-cstar">1.42</div>
+                <span class="kpi-mini-lbl">Tiêu dùng \(c^* = y^* - i^*\)</span>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-val" id="hd-growth">6.22%</div>
+                <span class="kpi-mini-lbl">Tăng trưởng \(g = s/\text{ICOR}\)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillars-stack">
+        <div class="tips-panel">
+          <span class="panel-kicker panel-kicker--tip"><i data-lucide="lightbulb" aria-hidden="true"></i> Mẹo ôn tập cuối Chương VIII</span>
+          <ul class="clean-list" style="margin-bottom: 0;">
+            <li><strong>Bẫy nghịch chiều của ICOR:</strong> Công thức \( g = s / \text{ICOR} \) cho thấy ICOR nằm ở mẫu số. Vì vậy, <strong>ICOR càng thấp</strong> thì hiệu quả đầu tư càng cao (tốn ít vốn để tạo thêm 1 đồng GDP).</li>
+            <li><strong>Tác động của tăng tỷ lệ tiết kiệm \(s\) trong Solow:</strong> Đường \(sk^\alpha\) xoay lên trên, làm <em>mức</em> vốn dừng \(k^*\) và thu nhập \(y^*\) tăng lên, nhưng tốc độ tăng trưởng \(g\) ở trạng thái dừng mới vẫn quay về 0 (nếu chưa có tiến bộ công nghệ).</li>
+            <li><strong>Mẹo đọc đồ thị Solow:</strong> Bên trái điểm \(k^*\) thì \(sk^\alpha > \delta k \Rightarrow \Delta k > 0\) (vốn tiếp tục tích lũy); bên phải điểm \(k^*\) thì \(sk^\alpha < \delta k \Rightarrow \Delta k < 0\) (vốn bị hao mòn dần về \(k^*\)).</li>
+          </ul>
+        </div>
+
+        <div class="quiz-panel" id="quiz-ch8">
+          <div class="quiz-header">
+            <span class="panel-kicker panel-kicker--quiz"><i data-lucide="check-square" aria-hidden="true"></i> Quiz ngắn Chương VIII (4 câu)</span>
+            <span class="dossier-meta" id="score-ch8">Điểm: 0 / 4</span>
+          </div>
+          <div id="quiz-body-ch8"></div>
+        </div>
+
+        <div class="thinking-panel">
+          <span class="panel-kicker panel-kicker--think"><i data-lucide="compass" aria-hidden="true"></i> Gợi mở &amp; Tư duy nâng cao</span>
+          <div class="thinking-grid">
+            <div class="thinking-card">
+              <div>
+                <h4>Câu hỏi 1: Từ "Tăng trưởng theo chiều rộng" sang TFP</h4>
+                <p style="margin-bottom: 0;">Theo mô hình Solow, vì sao một nền kinh tế không thể duy trì tăng trưởng cao mãi mãi chỉ bằng cách ép dân chúng thắt lưng buộc bụng để nâng tỷ lệ tiết kiệm lên 50–60% GDP?</p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-secondary" onclick="toggleHint('hint-ch8-1', this)">Xem gợi ý hướng phân tích</button>
+                <div id="hint-ch8-1" class="hint-drawer">
+                  <strong>Gợi ý:</strong> Do quy luật <em>năng suất cận biên của vốn giảm dần</em> (\(0 < \alpha < 1\)), khi \(k\) quá lớn thì phần sản lượng tăng thêm không đủ bù đắp chi phí khấu hao \(\delta k\). Hơn nữa, nếu \(s > \alpha\) (vượt quá Quy tắc vàng), tiêu dùng thực tế \(c^*\) của người dân sẽ sụt giảm dù sản lượng \(y^*\) cao. Động lực tăng trưởng dài hạn bắt buộc phải đến từ năng suất các nhân tố tổng hợp (TFP): công nghệ, quản trị và thể chế.
+                </div>
+              </div>
+            </div>
+            <div class="thinking-card">
+              <div>
+                <h4>Câu hỏi 2: Giải mã bài toán ICOR cao ở các nền kinh tế đang phát triển</h4>
+                <p style="margin-bottom: 0;">Nếu một quốc gia có tỷ lệ đầu tư rất cao (35% GDP) nhưng hệ số ICOR tăng từ 3.5 lên 6.5, điều gì đang xảy ra bên trong nền kinh tế?</p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-secondary" onclick="toggleHint('hint-ch8-2', this)">Xem gợi ý hướng phân tích</button>
+                <div id="hint-ch8-2" class="hint-drawer">
+                  <strong>Gợi ý:</strong> Tốc độ tăng trưởng tụt từ \(10\%\) xuống còn \(5.38\%\) dù gánh nặng đầu tư không giảm. Điều này phản ánh đầu tư dàn trải, dự án công chậm tiến độ, tham nhũng hoặc dòng vốn chảy vào bất động sản đầu cơ thay vì khu vực sản xuất công nghệ có năng suất cao.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Nguồn tư liệu</span>
+          <span class="dossier-meta">Đối chiếu chương trình học phần</span>
+        </div>
+      </div>
+      <p style="margin-bottom: 0;">Nội dung được hệ thống hóa từ <em>Giáo trình Kinh tế phát triển</em> và <em>Đề cương bài giảng Kinh tế phát triển (ct baigiang KTPT K67)</em>, tuân thủ cấu trúc Phần I (Chương mở đầu, Chương I, Chương III) và Phần II (Chương V, Chương VII, Chương VIII) cùng các câu hỏi ôn tập trọng tâm cuối chương.</p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ====================================================================== */
+    /* DATA: QUIZ QUESTIONS ACROSS ALL 6 CHAPTERS (20 QUESTIONS TOTAL)        */
+    /* ====================================================================== */
+    const QUIZ_BANK = {
+      ch0: [
+        {
+          id: `q_ch0_1`,
+          type: `Đúng / Sai & Giải thích`,
+          prompt: `Thế giới thứ 3 là nhóm các nước đang phát triển và có các đặc trưng giống nhau về nguồn lực, cơ cấu kinh tế và lịch sử phát triển.`,
+          options: [`Đúng`, `Sai`],
+          answer: 1,
+          explanation: `Sai. Dù các nước đang phát triển (Thế giới thứ 3) có những nét tương đồng về xuất phát điểm thu nhập thấp hoặc cơ cấu truyền thống, nhưng giữa các nước có sự khác biệt rất lớn về quy mô nguồn lực, tài nguyên thiên nhiên, trình độ công nghiệp (ví dụ nhóm NICs vs nhóm LDCs) và lịch sử phát triển.`
+        },
+        {
+          id: `q_ch0_2`,
+          type: `Đúng / Sai & Giải thích`,
+          prompt: `Việc lựa chọn con đường phát triển kinh tế theo mô hình nhấn mạnh tăng trưởng nhanh (tăng trưởng trước, công bằng xã hội sau) sẽ giúp các nước đang phát triển giải quyết được toàn bộ các mục tiêu phát triển ngay từ đầu.`,
+          options: [`Đúng`, `Sai`],
+          answer: 1,
+          explanation: `Sai. Mô hình nhấn mạnh tăng trưởng nhanh tập trung tối đa vào tăng GDP trong giai đoạn đầu, nên thường gây ra bất bình đẳng thu nhập, chênh lệch vùng miền và suy thoái môi trường — không thể giải quyết toàn bộ các mục tiêu phát triển ngay từ đầu.`
+        },
+        {
+          id: `q_ch0_3`,
+          type: `Trắc nghiệm`,
+          prompt: `Trong nghiên cứu kinh tế phát triển, phương pháp nào tập trung mô tả và giải thích các hiện tượng kinh tế một cách khách quan dựa trên số liệu thực tế mà không đưa ra phán xét giá trị?`,
+          options: [
+            `Phương pháp chuẩn tắc`,
+            `Phương pháp thực chứng`,
+            `Phương pháp định hướng phúc lợi`,
+            `Phương pháp quy nạp chính sách`
+          ],
+          answer: 1,
+          explanation: `Phương pháp thực chứng trả lời câu hỏi "Thực tế là gì / vận hành như thế nào?" dựa trên quan sát và kiểm chứng khách quan; còn phương pháp chuẩn tắc mới đưa ra khuyến nghị "nên làm gì".`
+        }
+      ],
+      ch1: [
+        {
+          id: `q_ch1_1`,
+          type: `Đúng / Sai & Giải thích`,
+          prompt: `Tăng trưởng kinh tế là sự biến đổi nền kinh tế về số lượng và phát triển kinh tế là sự biến đổi nền kinh tế về chất lượng.`,
+          options: [`Đúng`, `Sai`],
+          answer: 0,
+          explanation: `Đúng. Tăng trưởng kinh tế phản ánh sự gia tăng về lượng (quy mô sản lượng, thu nhập), trong khi phát triển kinh tế phản ánh sự chuyển biến toàn diện về chất (bao gồm tăng thu nhập, chuyển dịch cơ cấu kinh tế hợp lý và tiến bộ xã hội).`
+        },
+        {
+          id: `q_ch1_2`,
+          type: `Đúng / Sai & Giải thích`,
+          prompt: `Tăng trưởng kinh tế là điều kiện cần nhưng chưa đủ để cải thiện đời sống vật chất cho nhân dân.`,
+          options: [`Đúng`, `Sai`],
+          answer: 0,
+          explanation: `Đúng. Nếu tăng trưởng cao nhưng thành quả chỉ tập trung vào một nhóm nhỏ (bất bình đẳng lớn), kèm lạm phát cao hoặc hủy hoại môi trường sống, thì đời sống của đại bộ phận nhân dân vẫn không được cải thiện tương xứng.`
+        },
+        {
+          id: `q_ch1_3`,
+          type: `Đúng / Sai & Giải thích`,
+          prompt: `Nếu các yếu tố khác không đổi, GDP sẽ tăng lên và mức giá cả chung giảm xuống khi tăng chi tiêu chính phủ.`,
+          options: [`Đúng`, `Sai`],
+          answer: 1,
+          explanation: `Sai. Khi tăng chi tiêu chính phủ (G), đường tổng cầu (AD) dịch chuyển sang phải, làm sản lượng GDP tăng lên nhưng mức giá cả chung (P) cũng có xu hướng TĂNG LÊN chứ không giảm xuống.`
+        },
+        {
+          id: `q_ch1_4`,
+          type: `Trắc nghiệm`,
+          prompt: `Chỉ số Phát triển Con người (HDI) của UNDP không bao gồm trực tiếp thành phần nào sau đây?`,
+          options: [
+            `Tuổi thọ trung bình (Sức khỏe)`,
+            `Số năm đi học trung bình và kỳ vọng (Tri thức)`,
+            `GNI bình quân đầu người tính theo PPP (Mức sống)`,
+            `Hệ số bất bình đẳng thu nhập Gini`
+          ],
+          answer: 3,
+          explanation: `HDI chuẩn gồm 3 khía cạnh: Sức khỏe (tuổi thọ), Tri thức (giáo dục) và Mức sống (GNI/người theo PPP). Hệ số Gini đo lường bất bình đẳng thu nhập và không nằm trong công thức HDI chuẩn.`
+        }
+      ],
+      ch3: [
+        {
+          id: `q_ch3_1`,
+          type: `Trắc nghiệm`,
+          prompt: `Theo giả thiết mô hình hai khu vực của Arthur Lewis, khi khu vực nông nghiệp còn dư thừa lao động, tiền công trong khu vực công nghiệp sẽ biến động như thế nào?`,
+          options: [
+            `Tăng nhanh liên tục ngay từ khi tuyển lao động đầu tiên`,
+            `Không thay đổi (đường cung lao động nằm ngang)`,
+            `Giảm xuống bằng 0 theo năng suất biên nông nghiệp`,
+            `Biến động ngẫu nhiên theo giá nông sản`
+          ],
+          answer: 1,
+          explanation: `Khi nông nghiệp còn dư thừa lao động (MPLA = 0), cung lao động cho công nghiệp là hoàn toàn co giãn, nên tiền công khu vực công nghiệp (Wm) giữ nguyên không đổi.`
+        },
+        {
+          id: `q_ch3_2`,
+          type: `Đúng / Sai & Giải thích`,
+          prompt: `Theo mô hình Arthur Lewis, việc rút bớt lao động dư thừa từ khu vực nông nghiệp sang khu vực công nghiệp sẽ làm tổng sản lượng nông nghiệp sụt giảm ngay lập tức.`,
+          options: [`Đúng`, `Sai`],
+          answer: 1,
+          explanation: `Sai. Vì khu vực nông nghiệp có sản phẩm cận biên của lao động bằng 0 (MPLA = 0), nên việc rút lao động dư thừa sang công nghiệp KHÔNG làm tổng sản lượng nông nghiệp giảm xuống cho đến khi chạm Điểm ngoặt Lewis.`
+        },
+        {
+          id: `q_ch3_3`,
+          type: `Trắc nghiệm`,
+          prompt: `Điểm ngoặt Lewis (Lewis Turning Point) xảy ra khi nào trong quá trình chuyển dịch cơ cấu?`,
+          options: [
+            `Khi tỷ trọng dịch vụ vượt qua công nghiệp`,
+            `Khi toàn bộ lao động dư thừa ở khu vực nông nghiệp đã được khu vực công nghiệp hấp thụ hết`,
+            `Khi nhà tư bản công nghiệp ngừng tái đầu tư lợi nhuận`,
+            `Khi dân số thành thị vượt 80% tổng dân số`
+          ],
+          answer: 1,
+          explanation: `Điểm ngoặt Lewis xuất hiện khi nguồn lao động dư thừa nông nghiệp cạn kiệt (MPLA > 0), đường cung lao động dốc lên và tiền công thực tế bắt đầu tăng mạnh.`
+        }
+      ],
+      ch5: [
+        {
+          id: `q_ch5_1`,
+          type: `Trắc nghiệm`,
+          prompt: `Một sinh viên đại học 20 tuổi khỏe mạnh nhưng đang học toàn thời gian và không tìm kiếm việc làm được xếp vào nhóm nào?`,
+          options: [
+            `Lực lượng lao động có việc làm`,
+            `Người thất nghiệp thuộc lực lượng lao động`,
+            `Nguồn lao động, nhưng không thuộc lực lượng lao động`,
+            `Thất nghiệp trá hình khu vực phi chính thức`
+          ],
+          answer: 2,
+          explanation: `Sinh viên trong độ tuổi và có khả năng lao động thuộc Nguồn lao động, nhưng vì không đang làm việc và không tích cực tìm việc nên không nằm trong Lực lượng lao động.`
+        },
+        {
+          id: `q_ch5_2`,
+          type: `Đúng / Sai & Giải thích`,
+          prompt: `Ở các nước đang phát triển, chỉ cần tỷ lệ thất nghiệp công khai ở mức thấp là thị trường lao động đã đạt hiệu quả sử dụng tối ưu.`,
+          options: [`Đúng`, `Sai`],
+          answer: 1,
+          explanation: `Sai. Ở LDCs, tỷ lệ thất nghiệp công khai thường thấp do thiếu bảo hiểm thất nghiệp nên người lao động buộc phải chấp nhận công việc thu nhập cực thấp, bấp bênh (thiếu việc làm hoặc thất nghiệp trá hình ở nông thôn và khu vực phi chính thức).`
+        },
+        {
+          id: `q_ch5_3`,
+          type: `Trắc nghiệm`,
+          prompt: `Theo đánh giá của bài giảng, yếu tố nào sau đây KHÔNG phải là hạn chế của nguồn lao động tại các nước đang phát triển?`,
+          options: [
+            `Tỷ lệ lao động qua đào tạo thấp và cơ cấu đào tạo bất hợp lý`,
+            `Thể lực yếu kém, tỷ lệ suy dinh dưỡng chậm cải thiện`,
+            `Tác phong công nghiệp chưa cao, mang nặng tập quán sản xuất nhỏ`,
+            `Cung lao động khan hiếm tuyệt đối do dân số giảm nhanh ngay từ đầu`
+          ],
+          answer: 3,
+          explanation: `Cung lao động tăng nhanh và giá lao động rẻ là lợi thế ban đầu của LDCs, chứ không phải hạn chế khan hiếm cung ngay từ đầu.`
+        }
+      ],
+      ch7: [
+        {
+          id: `q_ch7_1`,
+          type: `Trắc nghiệm`,
+          prompt: `Điểm khác biệt căn bản nhất giữa Đầu tư trực tiếp nước ngoài (FDI) và Đầu tư gián tiếp nước ngoài (FPI) là gì?`,
+          options: [
+            `FDI chỉ dành cho dự án cơ sở hạ tầng công cộng`,
+            `Nhà đầu tư FDI trực tiếp tham gia quản lý, điều hành doanh nghiệp tại nước tiếp nhận`,
+            `FDI được tính vào nợ công của quốc gia tiếp nhận`,
+            `FDI có thời hạn thu hồi vốn ngắn hơn FPI`
+          ],
+          answer: 1,
+          explanation: `Bản chất của FDI là nhà đầu tư nước ngoài bỏ vốn dài hạn gắn liền với quyền kiểm soát, quản lý và điều hành trực tiếp hoạt động kinh doanh; FPI chỉ đầu tư chứng khoán không trực tiếp điều hành.`
+        },
+        {
+          id: `q_ch7_2`,
+          type: `Đúng / Sai & Giải thích`,
+          prompt: `Nguồn vốn ODA là nguồn vốn 100% viện trợ không hoàn lại nên không bao giờ tạo ra áp lực nợ công đối với nước tiếp nhận.`,
+          options: [`Đúng`, `Sai`],
+          answer: 1,
+          explanation: `Sai. Phần lớn nguồn vốn ODA là vốn vay ưu đãi (có hoàn trả gốc và lãi thấp trong dài hạn), chỉ một phần là viện trợ không hoàn lại. Nếu sử dụng kém hiệu quả, ODA vẫn làm tăng gánh nặng nợ công và rủi ro tỷ giá.`
+        },
+        {
+          id: `q_ch7_3`,
+          type: `Trắc nghiệm`,
+          prompt: `Trong một năm, tổng vốn đầu tư thực hiện là 150 tỷ USD và giá trị khấu hao vốn sản xuất là 45 tỷ USD. Vốn sản xuất ròng tăng thêm trong năm là bao nhiêu?`,
+          options: [
+            `195 tỷ USD`,
+            `105 tỷ USD`,
+            `45 tỷ USD`,
+            `3.33 tỷ USD`
+          ],
+          answer: 1,
+          explanation: `Theo công thức tích lũy vốn: Delta K = I - delta*K = 150 - 45 = 105 tỷ USD.`
+        }
+      ],
+      ch8: [
+        {
+          id: `q_ch8_1`,
+          type: `Trắc nghiệm`,
+          prompt: `Một quốc gia có tỷ lệ tiết kiệm và đầu tư s = 30% GDP và hệ số ICOR = 5. Theo mô hình Harrod-Domar, tốc độ tăng trưởng kinh tế kỳ vọng (g) là bao nhiêu?`,
+          options: [
+            `15%`,
+            `6%`,
+            `25%`,
+            `1.67%`
+          ],
+          answer: 1,
+          explanation: `Theo phương trình Harrod-Domar: g = s / ICOR = 30% / 5 = 6%.`
+        },
+        {
+          id: `q_ch8_2`,
+          type: `Trắc nghiệm`,
+          prompt: `Trong mô hình Solow giản đơn (Delta k = sk^alpha - delta*k), khi tỷ lệ tiết kiệm s tăng lên (các yếu tố khác không đổi), điều gì xảy ra tại trạng thái dừng mới?`,
+          options: [
+            `Vốn bình quân (k*) và sản lượng bình quân (y*) cao hơn, nhưng tốc độ tăng trưởng dài hạn vẫn bằng 0`,
+            `Tốc độ tăng trưởng kinh tế tăng vĩnh viễn không ngừng`,
+            `Mức vốn dừng k* giảm xuống do khấu hao tăng`,
+            `Tiêu dùng bình quân luôn giảm xuống 0`
+          ],
+          answer: 0,
+          explanation: `Tăng tỷ lệ tiết kiệm dịch chuyển đường sk^alpha lên trên, giúp nền kinh tế đạt trạng thái dừng mới với k* và y* cao hơn; nhưng về dài hạn tại trạng thái dừng, tăng trưởng thu nhập bình quân trở về 0 nếu thiếu tiến bộ công nghệ.`
+        },
+        {
+          id: `q_ch8_3`,
+          type: `Đúng / Sai & Giải thích`,
+          prompt: `Hệ số ICOR càng cao chứng tỏ hiệu quả sử dụng vốn đầu tư của nền kinh tế càng tốt.`,
+          options: [`Đúng`, `Sai`],
+          answer: 1,
+          explanation: `Sai. ICOR = Delta K / Delta Y là số đơn vị vốn cần thiết để tạo ra 1 đơn vị sản lượng tăng thêm. ICOR càng CAO nghĩa là phải tốn nhiều vốn hơn mới tạo được 1 đồng tăng trưởng, tức là hiệu quả đầu tư càng THẤP.`
+        },
+        {
+          id: `q_ch8_4`,
+          type: `Trắc nghiệm`,
+          prompt: `Trong mô hình tăng trưởng cổ điển D. Ricardo, khi đất đai nông nghiệp đã khai thác tới ngưỡng giới hạn R0, yếu tố nào giúp nền kinh tế duy trì tăng trưởng liên tục?`,
+          options: [
+            `Tăng tiền lương tối thiểu trong nông nghiệp lên vô hạn`,
+            `Hình thành khu vực công nghiệp hiện đại hấp thụ lao động dư thừa và tăng cường đầu tư nhờ lợi thế quy mô`,
+            `Ngừng hoàn toàn mọi hoạt động đầu tư vốn`,
+            `Cố định dân số ở mức 0`
+          ],
+          answer: 1,
+          explanation: `D. Ricardo đề xuất ý tưởng mô hình 2 khu vực cổ điển: khu vực hiện đại (Công nghiệp) có lợi thế nhờ quy mô, giải quyết lao động dư thừa cho nông nghiệp và tăng cường đầu tư để duy trì tăng trưởng.`
+        }
+      ]
+    };
+
+    /* ====================================================================== */
+    /* GLOBAL STATE & NOTEBOOK APP API PERSISTENCE                            */
+    /* ====================================================================== */
+    const DEFAULT_STATE = {
+      answers: {},
+      completedChapters: [],
+      simParams: {
+        giniShares: [6, 11, 16, 23, 44],
+        giniPreset: `dev`,
+        lewisShift: 45,
+        solowS: 28,
+        solowDelta: 8,
+        solowAlpha: 0.35,
+        hdIcor: 4.5
+      }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let lorenzChartInstance = null;
+    let solowChartInstance = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function updateSaveStatus(text) {
+      const el = document.getElementById('save-status');
+      if (el) el.textContent = text;
+    }
+
+    async function persistAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+          updateSaveStatus(`Đã lưu tự động`);
+        }
+      } catch (err) {
+        updateSaveStatus(`Chế độ xem trực tiếp`);
+      }
+    }
+
+    /* ====================================================================== */
+    /* NAVIGATION, PROGRESS, HINTS & QUIZ LOGIC (HOISTED FUNCTIONS)           */
+    /* ====================================================================== */
+    function scrollToChapter(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function toggleHint(hintId, btn) {
+      const drawer = document.getElementById(hintId);
+      if (!drawer) return;
+      const isOpen = drawer.classList.toggle(`is-open`);
+      if (btn) {
+        btn.textContent = isOpen ? `Ẩn gợi ý hướng phân tích` : `Xem gợi ý hướng phân tích`;
+      }
+    }
+
+    function toggleChapterDone(chKey) {
+      const idx = appState.completedChapters.indexOf(chKey);
+      if (idx === -1) {
+        appState.completedChapters.push(chKey);
+      } else {
+        appState.completedChapters.splice(idx, 1);
+      }
+      renderCompletionUI();
+      updateOverviewStats();
+      persistAppState();
+    }
+
+    function renderCompletionUI() {
+      const buttons = document.querySelectorAll(`[data-done-btn]`);
+      buttons.forEach(function (btn) {
+        const ch = btn.getAttribute(`data-done-btn`);
+        const isDone = appState.completedChapters.indexOf(ch) !== -1;
+        btn.classList.toggle(`is-done`, isDone);
+        btn.textContent = isDone ? `Đã hoàn thành ôn tập` : `Đánh dấu đã ôn xong`;
+      });
+      const tocBtns = document.querySelectorAll(`.toc-btn[data-ch]`);
+      tocBtns.forEach(function (tb) {
+        const ch = tb.getAttribute(`data-ch`);
+        tb.classList.toggle(`is-done`, appState.completedChapters.indexOf(ch) !== -1);
+      });
+    }
+
+    function renderAllQuizzes() {
+      Object.keys(QUIZ_BANK).forEach(function (chKey) {
+        renderChapterQuiz(chKey);
+      });
+      updateOverviewStats();
+    }
+
+    function renderChapterQuiz(chKey) {
+      const container = document.getElementById(`quiz-body-${chKey}`);
+      if (!container) return;
+      const questions = QUIZ_BANK[chKey] || [];
+      let html = ``;
+      const letters = [`A`, `B`, `C`, `D`];
+
+      questions.forEach(function (q, qIdx) {
+        const chosen = appState.answers[q.id];
+        const hasAnswered = typeof chosen === `number`;
+        const isCorrect = hasAnswered && chosen === q.answer;
+
+        html += `<div class="quiz-item">`;
+        html += `<span class="quiz-q-meta">Câu ${qIdx + 1} · ${q.type}</span>`;
+        html += `<div class="quiz-question">${q.prompt}</div>`;
+        html += `<div class="quiz-options">`;
+
+        q.options.forEach(function (optText, oIdx) {
+          let cls = `quiz-opt`;
+          if (hasAnswered) {
+            if (oIdx === q.answer) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          html += `<button type="button" class="${cls}" onclick="selectQuizAnswer('${chKey}', '${q.id}', ${oIdx})">`;
+          html += `<span class="quiz-opt-key">${letters[oIdx]}.</span>`;
+          html += `<span>${optText}</span>`;
+          html += `</button>`;
+        });
+
+        html += `</div>`;
+        if (hasAnswered) {
+          const fbCls = isCorrect ? `quiz-feedback is-visible is-right` : `quiz-feedback is-visible is-wrong`;
+          const prefix = isCorrect ? `Chính xác.` : `Chưa chính xác.`;
+          html += `<div class="${fbCls}"><strong>${prefix}</strong> ${q.explanation}</div>`;
+        } else {
+          html += `<div class="quiz-feedback"></div>`;
+        }
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+
+      // Update chapter quiz score
+      let rightCount = 0;
+      questions.forEach(function (q) {
+        if (appState.answers[q.id] === q.answer) rightCount++;
+      });
+      const scoreEl = document.getElementById(`score-${chKey}`);
+      if (scoreEl) {
+        scoreEl.textContent = `Điểm: ${rightCount} / ${questions.length}`;
+      }
+    }
+
+    function selectQuizAnswer(chKey, qId, optionIdx) {
+      appState.answers[qId] = optionIdx;
+      renderChapterQuiz(chKey);
+      updateOverviewStats();
+      persistAppState();
+    }
+
+    function updateOverviewStats() {
+      let totalQ = 0;
+      let answeredQ = 0;
+      let correctQ = 0;
+
+      Object.keys(QUIZ_BANK).forEach(function (chKey) {
+        QUIZ_BANK[chKey].forEach(function (q) {
+          totalQ++;
+          if (typeof appState.answers[q.id] === `number`) {
+            answeredQ++;
+            if (appState.answers[q.id] === q.answer) correctQ++;
+          }
+        });
+      });
+
+      const elChapters = document.getElementById(`stat-chapters`);
+      const elAnswered = document.getElementById(`stat-answered`);
+      const elCorrect = document.getElementById(`stat-correct`);
+
+      if (elChapters) elChapters.textContent = `${appState.completedChapters.length} / 6`;
+      if (elAnswered) elAnswered.textContent = `${answeredQ} / ${totalQ}`;
+      if (elCorrect) {
+        const pct = answeredQ > 0 ? Math.round((correctQ / answeredQ) * 100) : 0;
+        elCorrect.textContent = `${pct}%`;
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-arm`);
+        btn.textContent = `Nhấn lần nữa để xác nhận đặt lại`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-arm`);
+            btn.textContent = `Đặt lại tiến độ`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-arm`);
+      btn.textContent = `Đặt lại tiến độ`;
+
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      restoreSimulatorsFromState();
+      renderCompletionUI();
+      renderAllQuizzes();
+      persistAppState();
+      updateSaveStatus(`Đã đặt lại toàn bộ tiến độ`);
+    }
+
+    /* ====================================================================== */
+    /* LAB 1: LORENZ CURVE & GINI COEFFICIENT                                 */
+    /* ====================================================================== */
+    function applyGiniPreset(preset) {
+      const presets = {
+        equal: [14, 17, 20, 23, 26],
+        dev: [6, 11, 16, 23, 44],
+        unequal: [2, 5, 11, 20, 62]
+      };
+      const arr = presets[preset] || presets.dev;
+      appState.simParams.giniPreset = preset;
+
+      const s1 = document.getElementById(`slider-q1`);
+      const s2 = document.getElementById(`slider-q2`);
+      const s3 = document.getElementById(`slider-q3`);
+      const s4 = document.getElementById(`slider-q4`);
+      if (s1) s1.value = arr[0];
+      if (s2) s2.value = arr[1];
+      if (s3) s3.value = arr[2];
+      if (s4) s4.value = arr[3];
+
+      document.querySelectorAll(`[data-gini-preset]`).forEach(function (b) {
+        b.classList.toggle(`is-active`, b.getAttribute(`data-gini-preset`) === preset);
+      });
+
+      updateLorenzFromSliders(true);
+    }
+
+    function updateLorenzFromSliders(skipPresetClear) {
+      const s1 = document.getElementById(`slider-q1`);
+      const s2 = document.getElementById(`slider-q2`);
+      const s3 = document.getElementById(`slider-q3`);
+      const s4 = document.getElementById(`slider-q4`);
+      if (!s1 || !s2 || !s3 || !s4) return;
+
+      if (!skipPresetClear) {
+        document.querySelectorAll(`[data-gini-preset]`).forEach(function (b) {
+          b.classList.remove(`is-active`);
+        });
+      }
+
+      let q1 = Number(s1.value);
+      let q2 = Number(s2.value);
+      let q3 = Number(s3.value);
+      let q4 = Number(s4.value);
+      const sum4 = q1 + q2 + q3 + q4;
+      let q5 = 100 - sum4;
+
+      // Normalize if first 4 exceed 95%
+      let raw = [q1, q2, q3, q4, Math.max(5, q5)];
+      const totalRaw = raw.reduce(function (acc, v) { return acc + v; }, 0);
+      const shares = raw.map(function (v) { return (v / totalRaw) * 100; });
+      // Ensure ascending order conceptually or keep user input sorted gently for valid Lorenz curve
+      const sortedShares = shares.slice().sort(function (a, b) { return a - b; });
+
+      appState.simParams.giniShares = sortedShares;
+
+      const v1 = document.getElementById(`val-q1`);
+      const v2 = document.getElementById(`val-q2`);
+      const v3 = document.getElementById(`val-q3`);
+      const v4 = document.getElementById(`val-q4`);
+      const v5 = document.getElementById(`val-q5`);
+      if (v1) v1.textContent = `${sortedShares[0].toFixed(1)}%`;
+      if (v2) v2.textContent = `${sortedShares[1].toFixed(1)}%`;
+      if (v3) v3.textContent = `${sortedShares[2].toFixed(1)}%`;
+      if (v4) v4.textContent = `${sortedShares[3].toFixed(1)}%`;
+      if (v5) v5.textContent = `${sortedShares[4].toFixed(1)}%`;
+
+      // Cumulative Lorenz points
+      const cumY = [0];
+      let running = 0;
+      sortedShares.forEach(function (sh) {
+        running += sh;
+        cumY.push(Number(running.toFixed(2)));
+      });
+
+      // Trapezoidal area under Lorenz curve (B) relative to 0.5 total triangle
+      let areaB = 0;
+      for (let i = 0; i < 5; i++) {
+        areaB += 0.2 * ((cumY[i] / 100 + cumY[i + 1] / 100) / 2);
+      }
+      const gini = Math.max(0, Math.min(1, (0.5 - areaB) / 0.5));
+      const ratio = sortedShares[4] / Math.max(0.5, sortedShares[0]);
+
+      const gEl = document.getElementById(`gini-readout`);
+      const rEl = document.getElementById(`ratio-q5-q1`);
+      const stEl = document.getElementById(`gini-status`);
+      if (gEl) gEl.textContent = gini.toFixed(3);
+      if (rEl) rEl.textContent = `${ratio.toFixed(1)}x`;
+      if (stEl) {
+        if (gini < 0.3) stEl.textContent = `Bình đẳng cao`;
+        else if (gini <= 0.4) stEl.textContent = `Trung bình`;
+        else stEl.textContent = `Bất bình đẳng cao`;
+      }
+
+      drawLorenzChart(cumY);
+      persistAppState();
+    }
+
+    function drawLorenzChart(cumY) {
+      const canvas = document.getElementById(`lorenz-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const labels = [`0%`, `20%`, `40%`, `60%`, `80%`, `100%`];
+      const equality = [0, 20, 40, 60, 80, 100];
+      const c1 = getCssToken(`--data-1`);
+      const c1Fill = getCssToken(`--data-1-fill`);
+      const cContext = getCssToken(`--data-context`);
+      const cInk = getCssToken(`--on-surface`);
+
+      if (lorenzChartInstance) {
+        lorenzChartInstance.data.datasets[1].data = cumY;
+        lorenzChartInstance.update(`none`);
+        return;
+      }
+
+      lorenzChartInstance = new Chart(canvas, {
+        type: `line`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Đường bình đẳng tuyệt đối (45°)`,
+              data: equality,
+              borderColor: cContext,
+              borderDash: [6, 4],
+              borderWidth: 2,
+              pointRadius: 0,
+              fill: false
+            },
+            {
+              label: `Đường cong Lorenz thực tế`,
+              data: cumY,
+              borderColor: c1,
+              backgroundColor: c1Fill,
+              borderWidth: 3,
+              pointRadius: 4,
+              pointBackgroundColor: c1,
+              tension: 0.25,
+              fill: `0`
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: { color: cInk, boxWidth: 16 }
+            }
+          },
+          scales: {
+            x: {
+              title: { display: true, text: `% Dân số cộng dồn (từ nghèo nhất đến giàu nhất)`, color: cInk },
+              grid: { color: cContext }
+            },
+            y: {
+              min: 0,
+              max: 100,
+              title: { display: true, text: `% Thu nhập cộng dồn`, color: cInk },
+              grid: { color: cContext }
+            }
+          }
+        }
+      });
+    }
+
+    /* ====================================================================== */
+    /* LAB 2: ARTHUR LEWIS SVG DIAGRAM                                        */
+    /* ====================================================================== */
+    function updateLewisLab(rawVal) {
+      const pct = Number(rawVal);
+      appState.simParams.lewisShift = pct;
+
+      const valEl = document.getElementById(`val-lewis`);
+      if (valEl) valEl.textContent = `${pct}% vòng tích lũy vốn`;
+
+      // Update SVG elements based on pct (10..100)
+      // Surplus zone runs while pct <= 75. Above 75 = past Lewis Turning Point!
+      const agDot = document.getElementById(`lewis-ag-dot`);
+      const mplLine = document.getElementById(`lewis-mpl-line`);
+      const indDot = document.getElementById(`lewis-ind-dot`);
+      const profitPoly = document.getElementById(`lewis-profit-poly`);
+      const mplaEl = document.getElementById(`lewis-mpla`);
+      const wageEl = document.getElementById(`lewis-wage`);
+      const phaseEl = document.getElementById(`lewis-phase`);
+      const statusEl = document.getElementById(`lewis-status-text`);
+
+      const ratio = (pct - 10) / 90; // 0 to 1
+      // Agricultural dot moves left from x=260 toward x=135 as labor leaves
+      const agX = 260 - ratio * 125;
+      let agY = 88;
+      if (agX < 165) {
+        // Starts climbing down the TP_A slope once past x=165
+        const t = (165 - agX) / 30;
+        agY = 88 + t * 22;
+      }
+      if (agDot) {
+        agDot.setAttribute(`cx`, agX.toFixed(1));
+        agDot.setAttribute(`cy`, agY.toFixed(1));
+      }
+
+      // Industry MP_LM line shifts right as capital accumulates
+      const shiftRight = ratio * 135;
+      const x1 = 345;
+      const y1 = 105 - ratio * 45; // higher intercept as capital increases
+      const x2 = 435 + shiftRight;
+      const y2 = 248;
+
+      // Intersection with labor supply curve
+      // Supply is flat y=190 up to x=520, then rises linearly/quadratically for simplicity
+      let eqX = x1 + ((190 - y1) / (y2 - y1)) * (x2 - x1);
+      let eqY = 190;
+      const isTurningPassed = eqX > 520;
+
+      if (isTurningPassed) {
+        // Supply rises steeply past x=520
+        const excess = eqX - 520;
+        eqY = Math.max(118, 190 - excess * 0.95);
+        eqX = 520 + excess * 0.58;
+      }
+
+      if (mplLine) {
+        mplLine.setAttribute(`x1`, x1.toFixed(1));
+        mplLine.setAttribute(`y1`, y1.toFixed(1));
+        mplLine.setAttribute(`x2`, x2.toFixed(1));
+        mplLine.setAttribute(`y2`, y2.toFixed(1));
+      }
+      if (indDot) {
+        indDot.setAttribute(`cx`, eqX.toFixed(1));
+        indDot.setAttribute(`cy`, eqY.toFixed(1));
+      }
+      if (profitPoly) {
+        profitPoly.setAttribute(`points`, `${x1},${eqY.toFixed(1)} ${eqX.toFixed(1)},${eqY.toFixed(1)} ${x1},${y1.toFixed(1)}`);
+      }
+
+      if (!isTurningPassed) {
+        if (mplaEl) mplaEl.textContent = `0.0`;
+        if (wageEl) wageEl.textContent = `1.30x`;
+        if (phaseEl) phaseEl.textContent = `Trước điểm ngoặt`;
+        if (statusEl) statusEl.textContent = `Giai đoạn dư thừa lao động: Nông nghiệp rút bớt nhân công nhưng sản lượng nông nghiệp giữ nguyên (MPLA = 0); tiền công công nghiệp ổn định giúp lợi nhuận tái đầu tư mở rộng nhanh.`;
+      } else {
+        const extra = ((eqX - 520) / 40);
+        if (mplaEl) mplaEl.textContent = (0.35 + extra * 0.45).toFixed(2);
+        if (wageEl) wageEl.textContent = `${(1.30 + extra * 0.55).toFixed(2)}x`;
+        if (phaseEl) phaseEl.textContent = `Sau điểm ngoặt`;
+        if (statusEl) statusEl.textContent = `Đã vượt Điểm ngoặt Lewis! Lao động dư thừa ở nông nghiệp đã cạn kiệt (MPLA > 0), đường cung lao động dốc lên buộc tiền công công nghiệp tăng nhanh.`;
+      }
+
+      persistAppState();
+    }
+
+    /* ====================================================================== */
+    /* LAB 3: SOLOW STEADY STATE & HARROD-DOMAR SIMULATOR                     */
+    /* ====================================================================== */
+    function setSolowPreset(s, delta, alpha, icor) {
+      const sEl = document.getElementById(`slider-s`);
+      const dEl = document.getElementById(`slider-delta`);
+      const aEl = document.getElementById(`slider-alpha`);
+      const iEl = document.getElementById(`slider-icor`);
+      if (sEl) sEl.value = s;
+      if (dEl) dEl.value = delta;
+      if (aEl) aEl.value = alpha;
+      if (iEl) iEl.value = icor;
+      updateSolowChart();
+    }
+
+    function updateSolowChart() {
+      const sEl = document.getElementById(`slider-s`);
+      const dEl = document.getElementById(`slider-delta`);
+      const aEl = document.getElementById(`slider-alpha`);
+      const iEl = document.getElementById(`slider-icor`);
+      if (!sEl || !dEl || !aEl || !iEl) return;
+
+      const sPct = Number(sEl.value);
+      const dPct = Number(dEl.value);
+      const alpha = Number(aEl.value);
+      const icor = Number(iEl.value);
+
+      appState.simParams.solowS = sPct;
+      appState.simParams.solowDelta = dPct;
+      appState.simParams.solowAlpha = alpha;
+      appState.simParams.hdIcor = icor;
+
+      const s = sPct / 100;
+      const delta = dPct / 100;
+
+      const vs = document.getElementById(`val-s`);
+      const vd = document.getElementById(`val-delta`);
+      const va = document.getElementById(`val-alpha`);
+      const vi = document.getElementById(`val-icor`);
+      if (vs) vs.textContent = `${sPct}%`;
+      if (vd) vd.textContent = `${dPct}%`;
+      if (va) va.textContent = alpha.toFixed(2);
+      if (vi) vi.textContent = icor.toFixed(1);
+
+      // Steady state: s * k^alpha = delta * k => k* = (s / delta)^(1 / (1 - alpha))
+      const kStar = Math.pow(s / delta, 1 / (1 - alpha));
+      const yStar = Math.pow(kStar, alpha);
+      const iStar = s * yStar;
+      const cStar = yStar - iStar;
+      const hdGrowth = (sPct / icor);
+
+      const elK = document.getElementById(`solow-kstar`);
+      const elY = document.getElementById(`solow-ystar`);
+      const elC = document.getElementById(`solow-cstar`);
+      const elG = document.getElementById(`hd-growth`);
+      const elNote = document.getElementById(`solow-golden-note`);
+
+      if (elK) elK.textContent = kStar.toFixed(2);
+      if (elY) elY.textContent = yStar.toFixed(2);
+      if (elC) elC.textContent = cStar.toFixed(2);
+      if (elG) elG.textContent = `${hdGrowth.toFixed(2)}%`;
+
+      if (elNote) {
+        const diff = Math.abs(s - alpha);
+        if (diff < 0.03) {
+          elNote.textContent = `Đạt gần Quy tắc vàng (s ≈ α = ${alpha.toFixed(2)}): Tiêu dùng bình quân c* đang ở gần mức tối đa dài hạn!`;
+        } else if (s < alpha) {
+          elNote.textContent = `Tiết kiệm s (${sPct}%) đang thấp hơn α (${Math.round(alpha * 100)}%): Tăng thêm tiết kiệm sẽ làm tăng cả sản lượng y* lẫn tiêu dùng c*.`;
+        } else {
+          elNote.textContent = `Tiết kiệm s (${sPct}%) đã vượt quá Quy tắc vàng α (${Math.round(alpha * 100)}%): Tổng sản lượng y* tăng, nhưng tiêu dùng thực tế c* bắt đầu sụt giảm!`;
+        }
+      }
+
+      // Build curves from k = 0 up to maxK
+      const maxK = Math.max(18, Math.ceil(kStar * 1.45));
+      const steps = 25;
+      const kVals = [];
+      const ySeries = [];
+      const iSeries = [];
+      const dSeries = [];
+
+      for (let j = 0; j <= steps; j++) {
+        const k = (maxK * j) / steps;
+        kVals.push(k.toFixed(1));
+        const y = Math.pow(k, alpha);
+        ySeries.push(Number(y.toFixed(3)));
+        iSeries.push(Number((s * y).toFixed(3)));
+        dSeries.push(Number((delta * k).toFixed(3)));
+      }
+
+      drawSolowChart(kVals, ySeries, iSeries, dSeries);
+      persistAppState();
+    }
+
+    function drawSolowChart(labels, ySeries, iSeries, dSeries) {
+      const canvas = document.getElementById(`solow-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const c1 = getCssToken(`--data-1`);
+      const c2 = getCssToken(`--data-2`);
+      const c4 = getCssToken(`--data-4`);
+      const cContext = getCssToken(`--data-context`);
+      const cInk = getCssToken(`--on-surface`);
+
+      if (solowChartInstance) {
+        solowChartInstance.data.labels = labels;
+        solowChartInstance.data.datasets[0].data = ySeries;
+        solowChartInstance.data.datasets[1].data = iSeries;
+        solowChartInstance.data.datasets[2].data = dSeries;
+        solowChartInstance.update(`none`);
+        return;
+      }
+
+      solowChartInstance = new Chart(canvas, {
+        type: `line`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Sản lượng bình quân (y = k^α)`,
+              data: ySeries,
+              borderColor: c1,
+              borderWidth: 2.5,
+              pointRadius: 0,
+              tension: 0.3
+            },
+            {
+              label: `Đầu tư bình quân (i = s·k^α)`,
+              data: iSeries,
+              borderColor: c2,
+              borderWidth: 2.8,
+              pointRadius: 0,
+              tension: 0.3
+            },
+            {
+              label: `Khấu hao vốn (δ·k)`,
+              data: dSeries,
+              borderColor: c4,
+              borderDash: [5, 4],
+              borderWidth: 2.2,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: { color: cInk, boxWidth: 16 }
+            }
+          },
+          scales: {
+            x: {
+              title: { display: true, text: `Vốn trên một lao động (k = K/L)`, color: cInk },
+              grid: { color: cContext }
+            },
+            y: {
+              min: 0,
+              title: { display: true, text: `Sản lượng, Đầu tư & Khấu hao (y, i, δk)`, color: cInk },
+              grid: { color: cContext }
+            }
+          }
+        }
+      });
+    }
+
+    function restoreSimulatorsFromState() {
+      const sp = appState.simParams || DEFAULT_STATE.simParams;
+      const gShares = sp.giniShares || [6, 11, 16, 23, 44];
+      const s1 = document.getElementById(`slider-q1`);
+      const s2 = document.getElementById(`slider-q2`);
+      const s3 = document.getElementById(`slider-q3`);
+      const s4 = document.getElementById(`slider-q4`);
+      if (s1 && s2 && s3 && s4) {
+        s1.value = Math.round(gShares[0]);
+        s2.value = Math.round(gShares[1]);
+        s3.value = Math.round(gShares[2]);
+        s4.value = Math.round(gShares[3]);
+      }
+
+      const lSlider = document.getElementById(`slider-lewis`);
+      if (lSlider) lSlider.value = sp.lewisShift || 45;
+
+      const slS = document.getElementById(`slider-s`);
+      const slD = document.getElementById(`slider-delta`);
+      const slA = document.getElementById(`slider-alpha`);
+      const slI = document.getElementById(`slider-icor`);
+      if (slS) slS.value = sp.solowS || 28;
+      if (slD) slD.value = sp.solowDelta || 8;
+      if (slA) slA.value = sp.solowAlpha || 0.35;
+      if (slI) slI.value = sp.hdIcor || 4.5;
+
+      updateLorenzFromSliders(true);
+      updateLewisLab(sp.lewisShift || 45);
+      updateSolowChart();
+    }
+
+    /* ====================================================================== */
+    /* REVEAL ANIMATION & INITIALIZATION                                      */
+    /* ====================================================================== */
+    function setupRevealObserver() {
+      const sections = document.querySelectorAll(`.chapter-section.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach(function (s) { s.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05 });
+
+      sections.forEach(function (s) { obs.observe(s); });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, async function () {
+      // Load persisted state via notebookAppApi
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              answers: saved.answers || {},
+              completedChapters: Array.isArray(saved.completedChapters) ? saved.completedChapters : [],
+              simParams: Object.assign({}, DEFAULT_STATE.simParams, saved.simParams || {})
+            };
+          }
+        }
+      } catch (e) {
+        // Fallback smoothly to default state
+      }
+
+      renderCompletionUI();
+      renderAllQuizzes();
+      restoreSimulatorsFromState();
+      setupRevealObserver();
+
+      // Render Lucide icons
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      // Render KaTeX formulas cleanly
+      if (typeof window.renderMathInElement === `function`) {
+        window.renderMathInElement(document.body, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `\\(`, right: `\\)`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
